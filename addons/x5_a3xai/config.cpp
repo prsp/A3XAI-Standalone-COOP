@@ -69,6 +69,7 @@ class CfgFunctions
             class missionScheduler {};
             class missionBuilder {};
             class spawnMilitaryCamp {};
+            class spawnConvoy {};
             class spawnRoadblock {};
             class cleanupRoadblock {};
             class roadblockScheduler {};
