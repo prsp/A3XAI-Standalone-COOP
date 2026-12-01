@@ -64,7 +64,11 @@ while {missionNamespace getVariable ["X5AI_PlayerDetectionRunning", true]} do
 
         [_group, _range, _chance, _requireLOS] call X5_fnc_playerDetection;
 
-        private _target = _group getVariable ["X5AI_TargetPlayer", objNull];
+        // Hunt/return-to-patrol behavior is currently for infantry groups only.
+        // Land/Air patrols keep their dedicated vehicle waypoint systems.
+        if !(_group getVariable ["X5AI_InfantryClasses", []] isEqualTo []) then
+        {
+            private _target = _group getVariable ["X5AI_TargetPlayer", objNull];
         private _lastPos = _group getVariable ["X5AI_TargetLastPos", getPosATL _leader];
         private _lastSeen = _group getVariable ["X5AI_TargetLastSeen", -1];
         private _memory = getNumber (_settings >> "playerDetectionMemory");
@@ -75,9 +79,10 @@ while {missionNamespace getVariable ["X5AI_PlayerDetectionRunning", true]} do
         {
             [_group, _target, _lastPos, true] call X5_fnc_infantryHunt;
         }
-        else
-        {
-            [_group, objNull, _lastPos, false] call X5_fnc_infantryHunt;
+            else
+            {
+                [_group, objNull, _lastPos, false] call X5_fnc_infantryHunt;
+            };
         };
     } forEach _groups;
 
