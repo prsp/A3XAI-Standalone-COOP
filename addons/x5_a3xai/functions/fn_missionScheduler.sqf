@@ -117,6 +117,16 @@ while {missionNamespace getVariable ["X5AI_MissionSchedulerRunning", true]} do {
                             };
 
                             [_id] call X5_fnc_missionMarkerUpdate;
+
+                            if !([_id] call X5_fnc_missionBuilder) then {
+                                if (getNumber (_settings >> "debug") > 0) then {
+                                    diag_log format [
+                                        "[X5 A3XAI] Mission scheduler: builder failed | ID %1 | Type %2",
+                                        _id,
+                                        _type
+                                    ];
+                                };
+                            };
                         };
                     } else {
                         if (getNumber (_settings >> "debug") > 1) then {
