@@ -63,8 +63,11 @@ private _barrierSpacing = getNumber (_settings >> "roadblockBarrierSpacing");
 private _barrierOffset = getNumber (_settings >> "roadblockBarrierOffset");
 
 {
-    private _sideOffset = if (_forEachIndex isEqualTo 0) then {-1} else {1};
-    private _pos = _roadPos getPos [_barrierSpacing * _sideOffset, _roadDir + 90];
+    private _longitudinalOffset = ((_forEachIndex - ((_validBarriers count) - 1) / 2) * _barrierSpacing);
+    private _pos = _roadPos getPos [_longitudinalOffset, _roadDir];
+    if (_barrierOffset != 0) then {
+        _pos = _pos getPos [_barrierOffset, _roadDir + 90];
+    };
     _pos set [2, 0];
 
     private _class = _x;
