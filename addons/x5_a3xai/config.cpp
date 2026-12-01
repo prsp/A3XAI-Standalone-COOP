@@ -67,6 +67,7 @@ class CfgFunctions
             class missionLocationIsClear {};
             class missionLocationFind {};
             class missionScheduler {};
+            class missionBuilder {};
             class spawnRoadblock {};
             class cleanupRoadblock {};
             class roadblockScheduler {};
