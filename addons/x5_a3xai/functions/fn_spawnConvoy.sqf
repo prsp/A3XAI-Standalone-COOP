@@ -77,13 +77,53 @@ private _objects = [];
 private _vehicles = [];
 private _groups = [];
 
+/*
+  Convoys must use mobile land vehicles only.
+  Static weapons/turrets can inherit from LandVehicle, so explicitly reject
+  StaticWeapon classes and classes that report canMove = 0.
+*/
+private _mobileVehicleClasses = [];
+
+{
+    private _cfg = configFile >> "CfgVehicles" >> _x;
+
+    if (isClass _cfg) then {
+        private _isStaticWeapon = _x isKindOf "StaticWeapon";
+        private _canMove = if (isNumber (_cfg >> "canMove")) then {
+            getNumber (_cfg >> "canMove")
+        } else {
+            0
+        };
+
+        if (!_isStaticWeapon && {_canMove > 0}) then {
+            _mobileVehicleClasses pushBack _x;
+        } else {
+            diag_log format [
+                "[X5 A3XAI] Convoy %1: rejected non-mobile vehicle class %2 | StaticWeapon=%3 | canMove=%4",
+                _missionId,
+                _x,
+                _isStaticWeapon,
+                _canMove
+            ];
+        };
+    };
+} forEach _vehicleClasses;
+
+if (_mobileVehicleClasses isEqualTo []) exitWith {
+    diag_log format [
+        "[X5 A3XAI] Convoy %1 rejected: no mobile land vehicle classes available.",
+        _missionId
+    ];
+    objNull
+};
+
 private _vehicleCount = (getNumber (_settings >> "convoyVehicleCount")) max 1;
-_vehicleCount = _vehicleCount min (count _vehicleClasses);
+_vehicleCount = _vehicleCount min (count _mobileVehicleClasses);
 
 private _spacing = getNumber (_settings >> "convoyVehicleSpacing");
 
 for "_i" from 0 to (_vehicleCount - 1) do {
-    private _class = _vehicleClasses select _i;
+    private _class = _mobileVehicleClasses select _i;
     if (isClass (configFile >> "CfgVehicles" >> _class)) then {
         private _spawnPos = _routePositions select 0;
         private _spawnDir = getDir _startRoad;
