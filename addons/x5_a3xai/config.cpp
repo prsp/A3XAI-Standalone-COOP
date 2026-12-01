@@ -55,6 +55,29 @@ class CfgFunctions
             class shkPosGetPos {};
             class shkPosGetPosCore {};
 
+            // DMS-style mission system.
+            class dmsInit {};
+            class dmsScheduler {};
+            class dmsFindSafePos {};
+            class dmsSpawnMission {};
+            class dmsRegisterMission {};
+            class dmsMonitor {};
+            class dmsCleanupMission {};
+            class x5Notification {};
+
+        };
+    };
+};
+class CfgRemoteExec
+{
+    class Functions
+    {
+        mode = 1;
+        jip = 0;
+
+        class X5_fnc_x5Notification
+        {
+            allowedTargets = 0;
         };
     };
 };
