@@ -44,14 +44,41 @@ for "_attempt" from 1 to _attemptMax do
 
         private _valid = true;
 
-        if (surfaceIsWater _candidate) then
+        // DMS-style water check: reject the candidate itself and positions
+        // around it, matching the original 8-direction sampling concept.
+        if (_waterLimit > 0) then
+        {
+            if (surfaceIsWater _candidate) then
+            {
+                _valid = false;
+            }
+            else
+            {
+                for "_dir" from 0 to 359 step 45 do
+                {
+                    if (surfaceIsWater (_candidate getPos [_waterLimit, _dir])) exitWith
+                    {
+                        _valid = false;
+                    };
+                };
+            };
+        };
+
+        // DMS checks the candidate and its immediate surroundings for slope.
+        if (_valid && {(surfaceNormal _candidate) select 2 < _surfaceNormalMin}) then
         {
             _valid = false;
         };
 
-        if (_valid && {(surfaceNormal _candidate) select 2 < _surfaceNormalMin}) then
+        if (_valid) then
         {
-            _valid = false;
+            for "_dir" from 0 to 359 step 45 do
+            {
+                if ((surfaceNormal (_candidate getPos [5, _dir])) select 2 < _surfaceNormalMin) exitWith
+                {
+                    _valid = false;
+                };
+            };
         };
 
         if (_valid) then
@@ -76,25 +103,6 @@ for "_attempt" from 1 to _attemptMax do
                     };
                 };
             } forEach _missions;
-        };
-
-        if (_valid) then
-        {
-            // DMS uses a water blacklist rather than simply rejecting
-            // every candidate near water. We approximate that behavior
-            // with a terrain-object proximity check plus the surface test.
-            private _waterObjects = nearestTerrainObjects [
-                _candidate,
-                ["SHIPWRECK"],
-                _waterLimit,
-                false,
-                true
-            ];
-
-            if !(_waterObjects isEqualTo []) then
-            {
-                _valid = false;
-            };
         };
 
         if (_valid) exitWith
