@@ -101,7 +101,7 @@ class X5_A3XAI_Settings
     // Dynamic Mission Framework. Mission Manager is the registry foundation;
     // scheduler/monitor/builder are added in later phases.
     missionSystemEnabled = 1;
-    missionMaxActive = 10;
+    missionMaxActive = 3;
     missionMonitorCheckInterval = 5;
 
     // Mission Scheduler.
