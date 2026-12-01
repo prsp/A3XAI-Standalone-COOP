@@ -47,6 +47,17 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
         ];
     };
 
+    if (_debug && {_activeCount < _maxActive} && {_now >= _nextSpawn}) then
+    {
+        diag_log format [
+            "[X5 A3XAI] DMS checkpoint: spawn conditions passed | active=%1/%2 | players=%3 | fps=%4",
+            _activeCount,
+            _maxActive,
+            _playerCount,
+            diag_fps
+        ];
+    };
+
     if (_activeCount < _maxActive && {_now >= _nextSpawn}) then
     {
         if (diag_fps < _minFPS) then
