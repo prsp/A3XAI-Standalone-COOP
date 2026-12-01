@@ -21,11 +21,14 @@ missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "en
 [] spawn X5_fnc_staticPatrolScheduler;
 [] spawn X5_fnc_landVehiclePatrolScheduler;
 [] spawn X5_fnc_airVehiclePatrolScheduler;
+[] spawn X5_fnc_playerDetectionScheduler;
 
 diag_log format [
-    "[X5 A3XAI] Standalone bootstrap v0.5.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3",
+    "[X5 A3XAI] Standalone bootstrap v0.6.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
     count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
-    count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []])
+    count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []]),
+    count (missionNamespace getVariable ["X5AI_enemyAirClasses", []]),
+    getNumber (_settings >> "playerDetectionEnabled")
 ];
 true
