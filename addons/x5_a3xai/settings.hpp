@@ -33,6 +33,13 @@ class X5_A3XAI_Settings
     despawnDistance = 1800;
     minPlayersForSpawn = 1;
 
+    // X5 Notification system.
+    // Used for global mission announcements; no Exile notification dependency.
+    x5NotificationEnabled = 1;
+    x5NotificationDuration = 6;
+    x5NotificationShowGrid = 1;
+    x5NotificationShowType = 1;
+
     // Standalone COOP player detection.
     // The detection scheduler is independent from spawn/despawn intervals.
     playerDetectionEnabled = 1;
@@ -96,7 +103,38 @@ class X5_A3XAI_Settings
     staticMinAI_remoteArea = 2;
     staticAddAI_remoteArea = 1;
 
-    // Mission system intentionally disabled while the DMS-style mission framework is rebuilt.
+    // DMS-style dynamic mission system.
+    dmsEnabled = 1;
+    dmsMaxActiveMissions = 3;
+    dmsFirstMissionDelayMin = 180;
+    dmsFirstMissionDelayMax = 420;
+    dmsTimeBetweenMissionsMin = 600;
+    dmsTimeBetweenMissionsMax = 900;
+    dmsMissionTimeoutMin = 900;
+    dmsMissionTimeoutMax = 1800;
+    dmsMissionTimeoutResetRange = 1500;
+    dmsMissionTimeoutResetFrequency = 180;
+    dmsResetMissionTimeoutOnKill = 1;
+    dmsMinPlayerCount = 1;
+    dmsMinServerFPS = 5;
+    dmsPlayerNearBlacklist = 2000;
+    dmsMissionNearBlacklist = 2500;
+    dmsWaterNearBlacklist = 500;
+    dmsMinSurfaceNormal = 0.9;
+    dmsMapBorder = 250;
+    dmsFindSafePosAttempts = 500;
+    dmsThrottleBlacklists = 1;
+    dmsAttemptsUntilThrottle = 15;
+    dmsThrottleCoefficient = 0.9;
+    dmsMinThrottledDistance = 500;
+    dmsCompletedMissionCleanup = 1;
+    dmsCompletedMissionCleanupTime = 3600;
+    dmsCleanupPlayerNearLimit = 20;
+    dmsMissionMarkerEnabled = 1;
+    dmsMissionMarkerShowAICount = 1;
+    dmsMissionTypes[] = {"MilitaryCamp"};
+
+    // Legacy mission framework intentionally disabled; DMS-style system owns mission spawning.
     missionSystemEnabled = 0;
 
     enemySide = "EAST";
