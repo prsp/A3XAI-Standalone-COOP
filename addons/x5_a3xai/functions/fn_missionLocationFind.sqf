@@ -100,7 +100,9 @@ private _result = [];
 
 for "_i" from 1 to _attempts do {
     if (_result isEqualTo []) then {
-        private _candidate = [
+        private _candidate = [];
+
+        _candidate = [
             _origin,
             [_minDistance, _maxDistance],
             [0,360],
