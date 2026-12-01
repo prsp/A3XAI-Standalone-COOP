@@ -104,6 +104,13 @@ class X5_A3XAI_Settings
     missionMaxActive = 10;
     missionMonitorCheckInterval = 5;
 
+    // Mission Scheduler.
+    // The scheduler only selects/registers missions; the Mission Builder
+    // is responsible for changing BUILDING -> ACTIVE and spawning content.
+    missionSchedulerCheckInterval = 30;
+    missionSpawnChance = 1.0;
+    missionTypes[] = {"Roadblock"};
+
     // Mission Location System.
     // A candidate must stay outside safe zones, active mission areas,
     // and the immediate player exclusion radius.
