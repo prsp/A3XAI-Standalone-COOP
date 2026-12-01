@@ -29,6 +29,7 @@ if (_markers isEqualType []) then {
 
 _mission set ["markers", []];
 _mission set ["markerName", ""];
+_mission set ["markerEnabled", false];
 _mission set ["lastUpdate", diag_tickTime];
 
 true
