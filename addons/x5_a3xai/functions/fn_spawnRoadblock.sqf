@@ -107,6 +107,9 @@ if (isNull _group) exitWith {
     grpNull
 };
 
+// Roadblocks are lifecycle-managed by the roadblock scheduler, not the
+// generic infantry respawn queue.
+_group setVariable ["X5AI_NoRespawn", true, false];
 _group setVariable ["X5AI_Roadblock", true, true];
 _group setVariable ["X5AI_RoadblockId", _id, true];
 _group setVariable ["X5AI_RoadblockPosition", _roadPos, false];
