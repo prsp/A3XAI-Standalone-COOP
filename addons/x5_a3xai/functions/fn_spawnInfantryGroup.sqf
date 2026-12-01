@@ -80,8 +80,8 @@ else
 if ((count units _group) isEqualTo 0) exitWith {deleteGroup _group; grpNull};
 _group setVariable ["X5AI_UnitCount", count units _group, false];
 _group setVariable ["X5AI_PatrolCenter", _position, false];
-_group setVariable ["X5AI_PatrolRadius", _radius max 150, false];
-[_group, _position, (_radius max 150)] call X5_fnc_infantryPatrolWaypoints;
+_group setVariable ["X5AI_PatrolRadius", 250, false];
+[_group, _position, 250] call X5_fnc_infantryPatrolWaypoints;
 _group addEventHandler ["Empty", {
     params ["_emptyGroup"];
     [_emptyGroup] call X5_fnc_queueRespawn;
