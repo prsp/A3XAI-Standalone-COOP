@@ -79,7 +79,7 @@ switch (_type) do {
             _id
         ] call X5_fnc_spawnConvoy;
 
-        if (!isNull _convoy) then {
+        if (_convoy isEqualType createHashMap) then {
             _groups append (_convoy getOrDefault ["groups", []]);
             _objects append (_convoy getOrDefault ["objects", []]);
             _vehicles append (_convoy getOrDefault ["vehicles", []]);
