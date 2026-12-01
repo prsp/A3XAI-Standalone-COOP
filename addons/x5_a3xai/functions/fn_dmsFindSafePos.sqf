@@ -1,4 +1,4 @@
- /*
+/*
   X5 DMS-style safe-position finder.
   Adapted from the DMS blacklist/throttling concept without Exile dependencies.
 */
@@ -45,7 +45,6 @@ for "_attempt" from 1 to _attemptMax do
 
         private _valid = true;
 
-        // Reject the candidate itself and the surrounding 8 directions if water is nearby.
         if (_waterLimit > 0) then
         {
             if (surfaceIsWater _candidate) then
@@ -64,13 +63,11 @@ for "_attempt" from 1 to _attemptMax do
             };
         };
 
-        // Candidate slope check.
         if (_valid && {(surfaceNormal _candidate) select 2 < _surfaceNormalMin}) then
         {
             _valid = false;
         };
 
-        // Surrounding slope checks.
         if (_valid) then
         {
             for "_dir" from 0 to 359 step 45 do
@@ -82,7 +79,6 @@ for "_attempt" from 1 to _attemptMax do
             };
         };
 
-        // Player blacklist.
         if (_valid) then
         {
             {
@@ -93,7 +89,6 @@ for "_attempt" from 1 to _attemptMax do
             } forEach (allPlayers select {alive _x});
         };
 
-        // Existing mission blacklist.
         if (_valid) then
         {
             {
@@ -122,6 +117,7 @@ for "_attempt" from 1 to _attemptMax do
             exitWith {};
         };
     };
+};
 
 if !(_foundPosition isEqualTo []) exitWith {_foundPosition};
 
@@ -131,4 +127,3 @@ diag_log format [
 ];
 
 []
-};
