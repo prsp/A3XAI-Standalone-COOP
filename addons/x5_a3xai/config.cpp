@@ -42,6 +42,8 @@ class CfgFunctions
             class airVehiclePatrolScheduler {};
             class playerDetection {};
             class playerDetectionScheduler {};
+            class queueRespawn {};
+            class respawnScheduler {};
         };
     };
 };
