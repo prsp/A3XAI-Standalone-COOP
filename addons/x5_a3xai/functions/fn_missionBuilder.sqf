@@ -127,7 +127,11 @@ if !(_metadata isEqualType createHashMap) then {
     _metadata = createHashMap;
 };
 
-private _missionTimeout = getNumber (configFile >> "X5_A3XAI_Settings" >> "roadblockMissionTimeout");
+private _timeoutSetting = switch (_type) do {
+    case "militarycamp": { "militaryCampMissionTimeout" };
+    default { "roadblockMissionTimeout" };
+};
+private _missionTimeout = getNumber (configFile >> "X5_A3XAI_Settings" >> _timeoutSetting);
 if (_missionTimeout > 0) then {
     _metadata set ["timeout", _missionTimeout];
 };
