@@ -64,6 +64,7 @@ class CfgFunctions
             class dmsMonitor {};
             class dmsCleanupMission {};
             class x5Notification {};
+            class spawnMilitaryCamp {};
 
         };
     };
