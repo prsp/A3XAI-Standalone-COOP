@@ -129,7 +129,7 @@ private _structureList = [
 
 {
     _x params ["_class", "_dx", "_dy", "_dir"];
-    private _pos = _center getPos [_dx, 90] getPos [_dy, 0];
+    private _pos = [(_center select 0) + _dx, (_center select 1) + _dy, 0];
     [_class, _pos, _dir] call _createObject;
 } forEach _structureList;
 
@@ -159,7 +159,7 @@ private _vehicleCount = (count _vehicleClasses) min 3;
 for "_i" from 0 to (_vehicleCount - 1) do {
     private _vehicleClass = _vehicleClasses select _i;
     if (isClass (configFile >> "CfgVehicles" >> _vehicleClass)) then {
-        private _pos = _center getPos [12 + (_i * 8), 270] getPos [-8, 0];
+        private _pos = [(_center select 0) - 12 + (_i * 8), (_center select 1) - 8, 0];
         private _vehicle = createVehicle [_vehicleClass, _pos, [], 0, "NONE"];
 
         if (!isNull _vehicle) then {
