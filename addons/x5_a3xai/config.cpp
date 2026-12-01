@@ -32,6 +32,8 @@ class CfgFunctions
             class spawnInfantryGroup {};
             class cleanupGroup {};
             class dynamicInfantryScheduler {};
+            class staticPatrolScheduler {};
+            class staticPatrolWaypoints {};
         };
     };
 };
