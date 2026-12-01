@@ -24,6 +24,24 @@ class X5_A3XAI_Settings
     despawnDistance = 1800;
     minPlayersForSpawn = 1;
 
+    staticSpawnsEnabled = 1;
+    staticActivationBuffer = 250;
+    staticCheckInterval = 30;
+    staticRespawnDelay = 300;
+    staticSpawnChance = 1.0;
+    staticMaxGroupsPerArea = 1;
+    staticPatrolMinRadius = 100;
+    staticPatrolMaxRadius = 500;
+
+    staticMinAI_capitalCity = 6;
+    staticAddAI_capitalCity = 4;
+    staticMinAI_city = 4;
+    staticAddAI_city = 3;
+    staticMinAI_village = 2;
+    staticAddAI_village = 2;
+    staticMinAI_remoteArea = 2;
+    staticAddAI_remoteArea = 1;
+
     enemySide = "EAST";
 
     // Vanilla CSAT examples; replace/extend with CUP and/or RHS faction classes.
