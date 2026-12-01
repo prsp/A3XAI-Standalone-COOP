@@ -1,20 +1,34 @@
 /*
   X5 DMS-style safe-position finder.
-  Standalone implementation with a reliable BIS_fnc_findSafePos fallback.
+  Uses map-specific DMS-style bounds and returns the found position
+  from the function scope reliably.
 */
 if (!isServer) exitWith {[]};
 
 private _settings = configFile >> "X5_A3XAI_Settings";
 
+private _mapName = worldName;
+private _mapClass = _settings >> "X5_A3XAI_DMS_MapConfigs" >> _mapName;
+
+if !(isClass _mapClass) then
+{
+    _mapClass = _settings >> "X5_A3XAI_DMS_MapConfigs" >> "Default";
+};
+
+private _minX = getNumber (_mapClass >> "minX");
+private _maxX = getNumber (_mapClass >> "maxX");
+private _minY = getNumber (_mapClass >> "minY");
+private _maxY = getNumber (_mapClass >> "maxY");
+
+private _playerLimit = getNumber (_mapClass >> "playerNearBlacklist");
+private _missionLimit = getNumber (_mapClass >> "missionNearBlacklist");
+private _waterLimit = getNumber (_mapClass >> "waterNearBlacklist");
+private _surfaceNormalMin = getNumber (_mapClass >> "minSurfaceNormal");
 private _attemptMax = (getNumber (_settings >> "dmsFindSafePosAttempts")) max 1;
-private _playerLimit = getNumber (_settings >> "dmsPlayerNearBlacklist");
-private _missionLimit = getNumber (_settings >> "dmsMissionNearBlacklist");
-private _waterLimit = getNumber (_settings >> "dmsWaterNearBlacklist");
-private _surfaceNormalMin = getNumber (_settings >> "dmsMinSurfaceNormal");
-private _border = getNumber (_settings >> "dmsMapBorder");
 
 private _worldSize = worldSize;
 private _missions = missionNamespace getVariable ["X5AI_DMS_Missions", []];
+private _foundPosition = [];
 
 private _isValid = {
     params ["_pos"];
@@ -41,46 +55,56 @@ private _isValid = {
 
     if ((surfaceNormal _candidate) select 2 < _surfaceNormalMin) exitWith {false};
 
+    for "_dir" from 0 to 315 step 45 do
     {
-        if ((surfaceNormal (_candidate getPos [5, _x])) select 2 < _surfaceNormalMin) exitWith
+        if ((surfaceNormal (_candidate getPos [5, _dir])) select 2 < _surfaceNormalMin) exitWith
         {
             _candidate = [];
         };
-    } forEach [0,45,90,135,180,225,270,315];
+    };
 
     if (_candidate isEqualTo []) exitWith {false};
 
+    if (_playerLimit > 0) then
     {
-        if (alive _x && {_candidate distance2D _x < _playerLimit}) exitWith
         {
-            _candidate = [];
-        };
-    } forEach (allPlayers select {alive _x});
+            if (alive _x && {_candidate distance2D _x < _playerLimit}) exitWith
+            {
+                _candidate = [];
+            };
+        } forEach (allPlayers select {alive _x});
 
-    if (_candidate isEqualTo []) exitWith {false};
+        if (_candidate isEqualTo []) exitWith {false};
+    };
 
+    if (_missionLimit > 0) then
     {
-        private _mPos = _x getOrDefault ["position", []];
-
-        if !(_mPos isEqualTo [] && {_candidate distance2D _mPos < _missionLimit}) then
         {
-        }
-        else
-        {
-            _candidate = [];
-        };
-    } forEach _missions;
+            private _mPos = _x getOrDefault ["position", []];
 
-    if (_candidate isEqualTo []) exitWith {false};
+            if !(_mPos isEqualTo []) then
+            {
+                if (_candidate distance2D _mPos < _missionLimit) exitWith
+                {
+                    _candidate = [];
+                };
+            };
+        } forEach _missions;
+
+        if (_candidate isEqualTo []) exitWith {false};
+    };
 
     true
 };
 
 for "_attempt" from 1 to _attemptMax do
 {
+    private _xMax = (_worldSize - _maxX) max (_minX + 1);
+    private _yMax = (_worldSize - _maxY) max (_minY + 1);
+
     private _candidate = [
-        _border + random ((_worldSize - (_border * 2)) max 1),
-        _border + random ((_worldSize - (_border * 2)) max 1),
+        _minX + random ((_xMax - _minX) max 1),
+        _minY + random ((_yMax - _minY) max 1),
         0
     ];
 
@@ -88,56 +112,36 @@ for "_attempt" from 1 to _attemptMax do
 
     if !(_flat isEqualTo []) then
     {
-        _candidate = [_flat select 0, _flat select 1, 0];
+        private _flatPos = [_flat select 0, _flat select 1, 0];
 
-        if ([_candidate] call _isValid) exitWith
+        if ([_flatPos] call _isValid) then
         {
-            diag_log format [
-                "[X5 A3XAI] DMS safe position found | Method=random | Attempt=%1 | Position=%2",
-                _attempt,
-                _candidate
-            ];
-
-            missionNamespace setVariable ["X5AI_DMS_LastSafePosition", _candidate];
-            _candidate
+            _foundPosition = _flatPos;
         };
     };
+
+    if !(_foundPosition isEqualTo []) exitWith {};
 };
 
-diag_log format [
-    "[X5 A3XAI] DMS random safe-position search exhausted after %1 attempts; using BIS_fnc_findSafePos fallback.",
-    _attemptMax
-];
-
-private _fallbackAttempts = 25;
-
-for "_attempt" from 1 to _fallbackAttempts do
+if !(_foundPosition isEqualTo []) then
 {
-    private _candidate = [
-        [_worldSize / 2, _worldSize / 2, 0],
-        0,
-        (_worldSize / 2) max 100,
-        25,
-        0,
-        0.5,
-        0
-    ] call BIS_fnc_findSafePos;
+    diag_log format [
+        "[X5 A3XAI] DMS safe position found | Map=%1 | Attempt=%2 | Position=%3",
+        _mapName,
+        _attempt,
+        _foundPosition
+    ];
 
-    if !(_candidate isEqualTo []) then
-    {
-        if ([_candidate] call _isValid) exitWith
-        {
-            diag_log format [
-                "[X5 A3XAI] DMS safe position found | Method=BIS_fnc_findSafePos | Attempt=%1 | Position=%2",
-                _attempt,
-                _candidate
-            ];
+    missionNamespace setVariable ["X5AI_DMS_LastSafePosition", _foundPosition];
+    _foundPosition
+}
+else
+{
+    diag_log format [
+        "[X5 A3XAI] DMS safe-position search failed | Map=%1 | Attempts=%2",
+        _mapName,
+        _attemptMax
+    ];
 
-            missionNamespace setVariable ["X5AI_DMS_LastSafePosition", _candidate];
-            _candidate
-        };
-    };
+    []
 };
-
-diag_log "[X5 A3XAI] ERROR: DMS could not find a valid mission position.";
-[]
