@@ -38,6 +38,7 @@ private _group = createGroup [_side, false];
 _group deleteGroupWhenEmpty false;
 _group setVariable ["X5AI_ManagedGroup", true, true];
 _group setVariable ["X5AI_InfantryClasses", _valid, false];
+_group setVariable ["X5AI_LastSpawnPosition", _position, false];
 
 private _classesToSpawn = if (_count > 0) then
 {
