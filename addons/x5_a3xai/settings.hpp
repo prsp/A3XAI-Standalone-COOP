@@ -31,6 +31,33 @@ class X5_A3XAI_Settings
     despawnDistance = 1800;
     minPlayersForSpawn = 1;
 
+    // Standalone COOP player detection.
+    // The detection scheduler is independent from spawn/despawn intervals.
+    playerDetectionEnabled = 1;
+    playerDetectionCheckInterval = 5;
+
+    // Detection envelope by managed group type.
+    playerDetectionRangeInfantry = 800;
+    playerDetectionRangeLand = 1200;
+    playerDetectionRangeAir = 2500;
+
+    // Chance is evaluated after the distance/LOS checks.
+    // 1.0 = guaranteed detection when other conditions pass.
+    playerDetectionChance = 0.85;
+
+    // When enabled, visual detection requires a clear VIEW/FIRE line.
+    playerDetectionRequireLOS = 1;
+
+    // Small close-range fallback representing proximity/hearing.
+    playerDetectionCloseRange = 75;
+    playerDetectionCloseChance = 0.75;
+
+    // Limit expensive LOS tests per group.
+    playerDetectionMaxCandidates = 3;
+
+    // Keep last-known target information for this many seconds.
+    playerDetectionMemory = 120;
+
     staticSpawnsEnabled = 1;
     staticActivationBuffer = 250;
     staticCheckInterval = 30;
