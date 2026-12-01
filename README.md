@@ -16,7 +16,7 @@ Standalone Arma 3 server-side AI addon scaffold derived from [prsp/A3XAI](https:
 Pack the contents of `addons/x5_a3xai` to `@X5_A3XAI/addons/x5_a3xai.pbo`, with PBO prefix `x5_a3xai`. Load `@X5_A3XAI` as a server mod.
 
 ## Mission configuration
-Edit `addons/x5_a3xai/settings.hpp` before packing. Configure safe-zone marker names such as `respawn_west`, `respawn_east`, and `FOB_Main_Safezone`. Configure enemy infantry, vehicle, and air classnames there. CUP/RHS classnames are valid when their respective mods are loaded on the server.
+Edit `addons/x5_a3xai/settings.hpp` before packing. Configure safe-zone marker names such as `respawn_west`, `respawn_east`, and `FOB_Main_Safezone`. Configure map profiles and faction IDs there. X5 resolves faction members from CfgVehicles and validates scope, class type, faction, and side before a class is accepted. The legacy explicit infantry/vehicle/air classname arrays remain as validated fallbacks. CUP/RHS classnames are valid when their respective mods are loaded on the server.
 
 ## Script API (server only)
 ```sqf

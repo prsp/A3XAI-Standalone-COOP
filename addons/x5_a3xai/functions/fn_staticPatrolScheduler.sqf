@@ -23,8 +23,8 @@ private _spawnChance = getNumber (_settings >> "staticSpawnChance");
 private _maxGroupsPerArea = getNumber (_settings >> "staticMaxGroupsPerArea");
 private _patrolMin = getNumber (_settings >> "staticPatrolMinRadius");
 private _patrolMax = getNumber (_settings >> "staticPatrolMaxRadius");
-private _classNames = missionNamespace getVariable ["X5AI_enemyInfantryClasses", []];
-private _enemySide = missionNamespace getVariable ["X5AI_enemySide", east];
+private _classNames = getArray (_settings >> "enemyInfantryClasses");
+private _enemySideName = toUpper (getText (_settings >> "enemySide"));
 
 if (_enabled <= 0) exitWith
 {
@@ -36,6 +36,15 @@ if (_classNames isEqualTo []) exitWith
 {
     missionNamespace setVariable ["X5AI_StaticPatrolRunning", false];
     diag_log "[X5 A3XAI] Static patrol spawning disabled: no infantry classes configured.";
+};
+
+private _enemySide = switch (_enemySideName) do
+{
+    case "WEST": {west};
+    case "INDEPENDENT": {resistance};
+    case "RESISTANCE": {resistance};
+    case "CIVILIAN": {civilian};
+    default {east};
 };
 
 private _worldNames = configFile >> "CfgWorlds" >> worldName >> "Names";

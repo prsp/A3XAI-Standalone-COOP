@@ -17,8 +17,8 @@ private _spawnMin = getNumber (_settings >> "infantrySpawnRadiusMin");
 private _spawnMax = getNumber (_settings >> "infantrySpawnRadiusMax");
 private _despawnDistance = getNumber (_settings >> "despawnDistance");
 private _maxGroupsPerPlayer = getNumber (_settings >> "maxInfantryGroupsPerPlayer");
-private _classNames = missionNamespace getVariable ["X5AI_enemyInfantryClasses", []];
-private _enemySide = missionNamespace getVariable ["X5AI_enemySide", east];
+private _classNames = getArray (_settings >> "enemyInfantryClasses");
+private _enemySideName = toUpper (getText (_settings >> "enemySide"));
 
 if (_enabled <= 0) exitWith
 {
@@ -30,6 +30,15 @@ if (_classNames isEqualTo []) exitWith
 {
     missionNamespace setVariable ["X5AI_DynamicInfantryRunning", false];
     diag_log "[X5 A3XAI] Dynamic infantry spawning disabled: no infantry classes configured.";
+};
+
+private _enemySide = switch (_enemySideName) do
+{
+    case "WEST": {west};
+    case "INDEPENDENT": {resistance};
+    case "RESISTANCE": {resistance};
+    case "CIVILIAN": {civilian};
+    default {east};
 };
 
 diag_log format [

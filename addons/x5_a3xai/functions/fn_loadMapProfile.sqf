@@ -51,6 +51,23 @@ private _infantryFactions = getArray (_profile >> "infantryFactions");
 private _vehicleFactions = getArray (_profile >> "vehicleFactions");
 private _airFactions = getArray (_profile >> "airFactions");
 
+private _allFactions = [];
+{
+    _allFactions append _x;
+} forEach [_infantryFactions, _vehicleFactions, _airFactions];
+
+private _validatedFactions = [_allFactions, _enemySide, _profileName] call X5_fnc_validateFactionList;
+
+private _filterFactions =
+{
+    params ["_list", "_valid"];
+    _list select {_x in _valid}
+};
+
+_infantryFactions = [_infantryFactions, _validatedFactions] call _filterFactions;
+_vehicleFactions = [_vehicleFactions, _validatedFactions] call _filterFactions;
+_airFactions = [_airFactions, _validatedFactions] call _filterFactions;
+
 private _resolveFactions =
 {
     params [
@@ -96,21 +113,63 @@ private _infantryClasses = [_infantryFactions, "INFANTRY"] call _resolveFactions
 private _vehicleClasses = [_vehicleFactions, "LAND"] call _resolveFactions;
 private _airClasses = [_airFactions, "AIR"] call _resolveFactions;
 
-// Preserve the legacy explicit class arrays as a safety fallback if a profile
-// faction is unavailable because its addon is not loaded.
+_infantryClasses = [
+    _infantryClasses,
+    "INFANTRY",
+    _infantryFactions,
+    _enemySide,
+    "Map profile infantry"
+] call X5_fnc_validateClassList;
+
+_vehicleClasses = [
+    _vehicleClasses,
+    "LAND",
+    _vehicleFactions,
+    _enemySide,
+    "Map profile land vehicles"
+] call X5_fnc_validateClassList;
+
+_airClasses = [
+    _airClasses,
+    "AIR",
+    _airFactions,
+    _enemySide,
+    "Map profile air"
+] call X5_fnc_validateClassList;
+
+// Preserve the legacy explicit class arrays as a validated safety fallback
+// if a profile faction is unavailable because its addon is not loaded.
 if (_infantryClasses isEqualTo []) then
 {
-    _infantryClasses = getArray (_settings >> "enemyInfantryClasses");
+    _infantryClasses = [
+        getArray (_settings >> "enemyInfantryClasses"),
+        "INFANTRY",
+        [],
+        _enemySide,
+        "Legacy infantry fallback"
+    ] call X5_fnc_validateClassList;
 };
 
 if (_vehicleClasses isEqualTo []) then
 {
-    _vehicleClasses = getArray (_settings >> "enemyVehicleClasses");
+    _vehicleClasses = [
+        getArray (_settings >> "enemyVehicleClasses"),
+        "LAND",
+        [],
+        _enemySide,
+        "Legacy land vehicle fallback"
+    ] call X5_fnc_validateClassList;
 };
 
 if (_airClasses isEqualTo []) then
 {
-    _airClasses = getArray (_settings >> "enemyAirClasses");
+    _airClasses = [
+        getArray (_settings >> "enemyAirClasses"),
+        "AIR",
+        [],
+        _enemySide,
+        "Legacy air fallback"
+    ] call X5_fnc_validateClassList;
 };
 
 missionNamespace setVariable ["X5AI_ActiveMapProfile", _profileName, true];
@@ -119,6 +178,7 @@ missionNamespace setVariable ["X5AI_enemySide", _enemySide, true];
 missionNamespace setVariable ["X5AI_enemyInfantryFactions", _infantryFactions, true];
 missionNamespace setVariable ["X5AI_enemyVehicleFactions", _vehicleFactions, true];
 missionNamespace setVariable ["X5AI_enemyAirFactions", _airFactions, true];
+missionNamespace setVariable ["X5AI_ValidatedFactionList", _validatedFactions, true];
 missionNamespace setVariable ["X5AI_enemyInfantryClasses", _infantryClasses, true];
 missionNamespace setVariable ["X5AI_enemyVehicleClasses", _vehicleClasses, true];
 missionNamespace setVariable ["X5AI_enemyAirClasses", _airClasses, true];
