@@ -96,63 +96,8 @@ class X5_A3XAI_Settings
     staticMinAI_remoteArea = 2;
     staticAddAI_remoteArea = 1;
 
-    // Dynamic roadblocks. A roadblock is placed on a real road using the
-    // ported SHK_pos selector, then populated with managed infantry.
-    // Dynamic Mission Framework. Mission Manager is the registry foundation;
-    // scheduler/monitor/builder are added in later phases.
-    missionSystemEnabled = 1;
-    missionMaxActive = 3;
-    missionMonitorCheckInterval = 5;
-
-    // Mission Scheduler.
-    // The scheduler only selects/registers missions; the Mission Builder
-    // is responsible for changing BUILDING -> ACTIVE and spawning content.
-    missionSchedulerCheckInterval = 30;
-    missionSpawnChance = 1.0;
-    missionTypes[] = {"Roadblock", "MilitaryCamp", "Convoy"};
-    roadblockMissionTimeout = 1800;
-    militaryCampMissionTimeout = 2700;
-    convoyMissionTimeout = 2400;
-    convoySpawnRadius = 900;
-    convoyRoadSearchRange = 300;
-    convoyRoutePoints = 8;
-    convoyVehicleCount = 3;
-    convoyVehicleSpacing = 25;
-
-    // Mission Location System.
-    // A candidate must stay outside safe zones, active mission areas,
-    // and the immediate player exclusion radius.
-    missionLocationMinDistance = 600;
-    missionLocationMaxDistance = 2500;
-    missionLocationExclusionRadius = 500;
-    missionLocationPlayerExclusion = 300;
-    missionLocationSearchAttempts = 30;
-    missionLocationRoadMode = 0;
-    missionLocationRoadSearchRange = 200;
-    missionLocationEmptySpaceRange = 50;
-
-    roadblocksEnabled = 1;
-    roadblockCheckInterval = 30;
-    roadblockActivationRange = 1200;
-    roadblockDespawnRange = 1800;
-    roadblockMaxPerPlayer = 1;
-    roadblockSpawnChance = 0.35;
-    roadblockRespawnCooldown = 900;
-    roadblockSpawnRadius = 900;
-    roadblockRoadSearchRange = 250;
-    roadblockPlayerExclusion = 250;
-    roadblockSpawnUnitRadius = 35;
-    roadblockPatrolRadius = 100;
-    roadblockMinAI = 6;
-    roadblockMaxAI = 8;
-    roadblockBarrierSpacing = 7;
-    roadblockBarrierOffset = 0;
-    roadblockUseCenterBarrier = 0;
-    roadblockBarrierClasses[] = {
-        "Land_CncBarrier_F",
-        "Land_CncBarrierMedium_F",
-        "Land_BarGate_F"
-    };
+    // Mission system intentionally disabled while the DMS-style mission framework is rebuilt.
+    missionSystemEnabled = 0;
 
     enemySide = "EAST";
 
