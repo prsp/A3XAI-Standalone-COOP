@@ -11,7 +11,7 @@ class CfgPatches
         requiredAddons[] = {"A3_Data_F"};
         units[] = {};
         weapons[] = {};
-        version = "0.4.0";
+        version = "0.6.0";
     };
 };
 
@@ -40,6 +40,8 @@ class CfgFunctions
             class spawnAirVehiclePatrol {};
             class cleanupAirVehiclePatrol {};
             class airVehiclePatrolScheduler {};
+            class playerDetection {};
+            class playerDetectionScheduler {};
         };
     };
 };
