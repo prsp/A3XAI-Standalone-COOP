@@ -58,6 +58,13 @@ class X5_A3XAI_Settings
     // Keep last-known target information for this many seconds.
     playerDetectionMemory = 120;
 
+    headlessClientEnabled = 1;
+    headlessClientNames[] = {"HC1", "HC2"};
+    headlessCheckInterval = 15;
+    headlessTransferDelay = 30;
+    headlessRebalance = 1;
+    headlessMaxGroupsPerClient = 0;
+
     // Standalone AI group respawn queue.
     respawnCheckInterval = 5;
     respawnInfantryMin = 180;
