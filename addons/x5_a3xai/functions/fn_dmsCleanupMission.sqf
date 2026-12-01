@@ -1,5 +1,6 @@
 /*
   Delayed DMS-style mission cleanup.
+  Objects close to players are left in place and checked again later.
 */
 params [
     ["_mission", createHashMap, [createHashMap]],
@@ -21,22 +22,51 @@ _objects append (_mission getOrDefault ["objects", []]);
 _objects append (_mission getOrDefault ["vehicles", []]);
 
 {
-    if !(isNull _x) then
+    private _obj = _x;
+
+    if !(isNull _obj) then
     {
-        if (_playerLimit <= 0 || {((allPlayers select {alive _x}) findIf {_x distance2D _x <= _playerLimit}) < 0}) then
+        private _nearPlayer = false;
+
+        if (_playerLimit > 0) then
         {
-            deleteVehicle _x;
+            _nearPlayer = ((allPlayers select {alive _x}) findIf {
+                _x distance2D _obj <= _playerLimit
+            }) >= 0;
+        };
+
+        if (!_nearPlayer) then
+        {
+            deleteVehicle _obj;
         };
     };
 } forEach _objects;
 
 {
-    if !(isNull _x) then
+    private _group = _x;
+
+    if !(isNull _group) then
     {
-        if (_playerLimit <= 0 || {((allPlayers select {alive _x}) findIf {_x distance2D _x <= _x}) < 0}) then
         {
-            deleteVehicle _x;
-        };
+            private _unit = _x;
+
+            if !(isNull _unit) then
+            {
+                private _nearPlayer = false;
+
+                if (_playerLimit > 0) then
+                {
+                    _nearPlayer = ((allPlayers select {alive _x}) findIf {
+                        _x distance2D _unit <= _playerLimit
+                    }) >= 0;
+                };
+
+                if (!_nearPlayer) then
+                {
+                    deleteVehicle _unit;
+                };
+            };
+        } forEach (units _group);
     };
 } forEach (_mission getOrDefault ["groups", []]);
 
@@ -45,4 +75,5 @@ if !(_marker isEqualTo "") then
 {
     deleteMarker _marker;
 };
+
 true
