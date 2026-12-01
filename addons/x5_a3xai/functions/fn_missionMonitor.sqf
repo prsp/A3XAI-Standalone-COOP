@@ -68,6 +68,9 @@ while {true} do {
                 */
                 _mission set ["unitsRemaining", _unitsRemaining];
 
+                // Keep the mission marker synchronized with the registry.
+                [_id] call X5_fnc_missionMarkerUpdate;
+
                 private _completionType = _metadata getOrDefault ["completionType", "kill"];
                 private _completionReady = _metadata getOrDefault ["completionReady", false];
                 private _completed = false;
