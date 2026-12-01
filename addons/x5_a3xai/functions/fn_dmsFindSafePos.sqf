@@ -1,4 +1,4 @@
-X5_DMS_SAFE_POS_SEARCH: {/*
+ /*
   X5 DMS-style safe-position finder.
   Adapted from the DMS blacklist/throttling concept without Exile dependencies.
 */
@@ -119,10 +119,9 @@ for "_attempt" from 1 to _attemptMax do
                 _foundPosition
             ];
 
-            breakOut "X5_DMS_SAFE_POS_SEARCH";
+            exitWith {};
         };
     };
-};
 
 if !(_foundPosition isEqualTo []) exitWith {_foundPosition};
 
