@@ -21,6 +21,8 @@ Entrypoint: `X5_fnc_postInit` (server postInit). No Exile classes or runtime cal
 - Static patrol waypoint cycling
 - Standalone COOP player detection with distance, LOS, detection chance and target memory
 - Central player-detection scheduler shared by managed infantry, land-vehicle and air groups
+- Standalone group cleanup and delayed respawn queue for infantry, land vehicles and air patrols
+- Group-local Empty event handling for death-driven respawn scheduling
 - Managed-group cleanup without touching mission `HandleDamage` handlers
 
 Static patrol areas are read from `CfgWorlds >> worldName >> Names`, using the map's built-in location metadata. Supported location types are `NameCityCapital`, `NameCity`, `NameVillage` and `NameLocal`.
@@ -78,6 +80,31 @@ The detection pass runs on the server and considers every alive human player, no
 Headless Clients are explicitly excluded from the player target list. This follows Arma's multiplayer distinction where `allPlayers` can include Headless Clients and `isPlayer` can also be true for a connected HC.
 
 No player client code, publicVariable spam, Exile dependency, loot system, currency/respect system or `HandleDamage` handler is used.
+
+
+## Cleanup and respawn system
+
+The standalone port now has a dedicated cleanup/respawn subsystem replacing the upstream Exile/A3XAI respawn queue.
+
+The flow is:
+
+1. A managed group is created with persistent X5 metadata and an Empty group event handler.
+2. Normal cleanup (for example, leaving the dynamic/static activation area) sets X5AI_NoRespawn before deleting the managed units, so despawn does not accidentally create a replacement.
+3. When a managed group becomes empty because its AI was killed, the group queues a respawn record instead of being immediately discarded.
+4. The queue stores only standalone data: side, unit classes/count, spawn anchor, patrol area, vehicle class, patrol radius and relevant distance limits.
+5. After the configured delay, the respawn scheduler checks whether the COOP area is still active.
+6. If players are still present, the original patrol type is recreated with the same X5 metadata and patrol behavior. If the area is inactive, the queue entry is discarded and the normal spawn scheduler is allowed to create a new patrol later.
+
+Respawn timing is independently configurable:
+- respawnCheckInterval
+- respawnInfantryMin / respawnInfantryVariance
+- respawnStaticMin / respawnStaticVariance
+- respawnLandMin / respawnLandVariance
+- respawnAirMin / respawnAirVariance
+
+The implementation deliberately does not use the upstream Exile trigger objects, database state, A3XAI_respawnQueue, Exile ownership, loot or currency systems. It also does not register or remove HandleDamage handlers.
+
+The group-level Empty handler is additive and isolated to X5-created groups. Arma documents Empty as a group event handler, while deleteGroupWhenEmpty can be disabled so the standalone queue has time to capture the group metadata. 
 
 ## Land vehicle patrols
 
