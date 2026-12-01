@@ -19,6 +19,7 @@ missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "en
 
 if (getNumber (_settings >> "missionSystemEnabled") > 0) then {
     [] call X5_fnc_missionManagerInit;
+    [] spawn X5_fnc_missionMonitor;
 };
 
 private _profileLoaded = [] call X5_fnc_loadMapProfile;
