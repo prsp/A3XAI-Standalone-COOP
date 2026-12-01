@@ -16,10 +16,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
     private _now = diag_tickTime;
     private _missions = missionNamespace getVariable ["X5AI_DMS_Missions", []];
 
-    _missions = _missions select {
-        !isNull (_x getOrDefault ["_dummy", objNull])
-        || {_x isEqualType createHashMap}
-    };
+    _missions = _missions select {_x isEqualType createHashMap};
     missionNamespace setVariable ["X5AI_DMS_Missions", _missions];
 
     private _maxActive = getNumber (_settings >> "dmsMaxActiveMissions");
