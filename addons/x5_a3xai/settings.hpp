@@ -110,6 +110,7 @@ class X5_A3XAI_Settings
     missionSchedulerCheckInterval = 30;
     missionSpawnChance = 1.0;
     missionTypes[] = {"Roadblock"};
+    roadblockMissionTimeout = 1800;
 
     // Mission Location System.
     // A candidate must stay outside safe zones, active mission areas,
