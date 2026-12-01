@@ -11,7 +11,7 @@ class CfgPatches
         requiredAddons[] = {"A3_Data_F"};
         units[] = {};
         weapons[] = {};
-        version = "0.9.2";
+        version = "0.9.3";
     };
 };
 
@@ -54,6 +54,12 @@ class CfgFunctions
             class shkPos {};
             class shkPosGetPos {};
             class shkPosGetPosCore {};
+            class missionManagerInit {};
+            class missionRegister {};
+            class missionGet {};
+            class missionUpdate {};
+            class missionUnregister {};
+            class missionList {};
             class spawnRoadblock {};
             class cleanupRoadblock {};
             class roadblockScheduler {};
