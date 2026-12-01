@@ -135,6 +135,53 @@ class X5_A3XAI_Settings
     dmsMissionMarkerShowAICount = 1;
     dmsMissionTypes[] = {"MilitaryCamp"};
 
+    /*
+      DMS-style map-specific mission position settings.
+      Values are derived from the DMS map configuration concept.
+      X/Y borders are used instead of a single generic worldSize border.
+    */
+    class X5_A3XAI_DMS_MapConfigs
+    {
+        class Default
+        {
+            minX = 250;
+            maxX = 250;
+            minY = 250;
+            maxY = 250;
+            minSurfaceNormal = 0.90;
+            playerNearBlacklist = 2000;
+            missionNearBlacklist = 2500;
+            waterNearBlacklist = 500;
+        };
+
+        class Altis : Default
+        {
+            minX = 2000;
+            maxX = 2250;
+            minY = 5000;
+            maxY = 5200;
+            minSurfaceNormal = 0.95;
+        };
+
+        class Stratis : Default
+        {
+            minX = 1000;
+            maxX = 1000;
+            minY = 1000;
+            maxY = 1000;
+            minSurfaceNormal = 0.90;
+        };
+
+        class Tanoa : Default
+        {
+            minX = 1300;
+            maxX = 800;
+            minY = 1500;
+            maxY = 1900;
+            minSurfaceNormal = 0.80;
+        };
+    };
+
     // Legacy mission framework intentionally disabled; DMS-style system owns mission spawning.
     missionSystemEnabled = 0;
 
