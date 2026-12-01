@@ -61,6 +61,9 @@ class CfgFunctions
             class missionUnregister {};
             class missionList {};
             class missionMonitor {};
+            class missionMarkerCreate {};
+            class missionMarkerUpdate {};
+            class missionMarkerRemove {};
             class spawnRoadblock {};
             class cleanupRoadblock {};
             class roadblockScheduler {};
