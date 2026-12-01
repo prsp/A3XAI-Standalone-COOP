@@ -1,13 +1,16 @@
 /*
   Server helper:
-  [side, classnames, position, spawnRadius] call X5_fnc_spawnInfantryGroup;
-  Returns grpNull if rejected. Does not add HandleDamage.
+  [side, classnames, position, spawnRadius, optionalCount] call X5_fnc_spawnInfantryGroup;
+  If optionalCount is -1, one unit is created for each classname.
+  If optionalCount is > 0, that many units are created using random valid classnames.
+  Does not add HandleDamage.
 */
 params [
     ["_side", east, [east, west, resistance, civilian]],
     ["_classNames", [], [[]]],
     ["_position", [0,0,0], [[]], [2,3]],
-    ["_radius", 100, [0]]
+    ["_radius", 100, [0]],
+    ["_count", -1, [0]]
 ];
 
 if (!isServer) exitWith {grpNull};
@@ -33,6 +36,20 @@ if (_valid isEqualTo []) exitWith
 
 private _group = createGroup [_side, true];
 
+private _classesToSpawn = if (_count > 0) then
+{
+    private _result = [];
+    for "_i" from 1 to _count do
+    {
+        _result pushBack (selectRandom _valid);
+    };
+    _result
+}
+else
+{
+    _valid
+};
+
 {
     private _candidate = if (_radius > 0) then {_position getPos [random _radius, random 360]} else {_position};
     private _empty = _candidate findEmptyPosition [0, 8, _x];
@@ -54,7 +71,7 @@ private _group = createGroup [_side, true];
             }];
         };
     };
-} forEach _valid;
+} forEach _classesToSpawn;
 
 if ((count units _group) isEqualTo 0) exitWith {deleteGroup _group; grpNull};
 _group
