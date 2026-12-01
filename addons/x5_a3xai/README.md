@@ -19,16 +19,65 @@ Entrypoint: `X5_fnc_postInit` (server postInit). No Exile classes or runtime cal
 - Static infantry patrols generated from the current world's named areas
 - Area-specific infantry counts for capital cities, cities, villages and remote named areas
 - Static patrol waypoint cycling
+- Standalone COOP player detection with distance, LOS, detection chance and target memory
+- Central player-detection scheduler shared by managed infantry, land-vehicle and air groups
 - Managed-group cleanup without touching mission `HandleDamage` handlers
 
 Static patrol areas are read from `CfgWorlds >> worldName >> Names`, using the map's built-in location metadata. Supported location types are `NameCityCapital`, `NameCity`, `NameVillage` and `NameLocal`.
 
-## Not yet ported
+## Player detection
 
-- UAV/UGV patrol systems
-- Full upstream respawn queue behavior
-- Headless Client ownership transfer
-- Remaining upstream random/custom spawn systems
+Player detection is implemented as a separate server-side subsystem so detection is not tied to the spawn interval. The scheduler checks managed X5 groups every configured detection interval.
+
+Detection flow:
+
+1. Build a list of alive human players from `allPlayers`.
+2. Exclude Headless Client units and players marked with `X5AI_DynamicIgnore`.
+3. Filter candidates by 2D distance.
+4. Keep only the nearest configured number of candidates for the expensive LOS stage.
+5. Test visual line-of-sight from the AI leader's eye position to the player's eye position.
+6. Apply the configured detection chance.
+7. If LOS is blocked but the player is inside the close-range envelope, apply the proximity/hearing chance.
+8. On a successful detection, reveal the player to the AI group and store:
+   - `X5AI_TargetPlayer`
+   - `X5AI_TargetLastPos`
+   - `X5AI_TargetLastSeen`
+   - `X5AI_TargetDetected`
+   - `X5AI_TargetVisible`
+   - `X5AI_TargetDistance`
+   - `X5AI_TargetKnowledge`
+9. Last-known target information is retained for the configured memory period before being cleared.
+
+Detection ranges are separated by group type:
+- Infantry
+- Land vehicle
+- Air vehicle
+
+This is deliberately closer to the useful parts of the upstream A3XAI detection model than simply checking distance. Upstream air/UGV detection also combines proximity searches, LOS checks, detection chance and `reveal`; the standalone implementation keeps those concepts while removing Exile-specific reinforcement, radio and Headless Client dependencies.
+
+The detection subsystem does **not** automatically start a chase or overwrite patrol waypoints yet. Its job in this port stage is to provide reliable target acquisition and target memory. Hunting/attack behavior can consume the stored target data in a later subsystem.
+
+### Detection configuration
+
+- `playerDetectionEnabled`
+- `playerDetectionCheckInterval`
+- `playerDetectionRangeInfantry`
+- `playerDetectionRangeLand`
+- `playerDetectionRangeAir`
+- `playerDetectionChance`
+- `playerDetectionRequireLOS`
+- `playerDetectionCloseRange`
+- `playerDetectionCloseChance`
+- `playerDetectionMaxCandidates`
+- `playerDetectionMemory`
+
+### Multiplayer / COOP notes
+
+The detection pass runs on the server and considers every alive human player, not only the player who caused a group to spawn. This is important for COOP: an AI group can detect another teammate who enters its detection envelope.
+
+Headless Clients are explicitly excluded from the player target list. This follows Arma's multiplayer distinction where `allPlayers` can include Headless Clients and `isPlayer` can also be true for a connected HC.
+
+No player client code, publicVariable spam, Exile dependency, loot system, currency/respect system or `HandleDamage` handler is used.
 
 ## Land vehicle patrols
 
@@ -60,3 +109,11 @@ Configuration:
 - enemyAirClasses[]
 
 No Exile persistence, loot, currency/respect, HandleDamage, or upstream Headless Client ownership logic is used.
+
+## Not yet ported
+
+- Hunting/attack behavior that consumes detected player targets
+- UAV/UGV patrol systems
+- Full upstream respawn queue behavior
+- Headless Client ownership transfer
+- Remaining upstream random/custom spawn systems
