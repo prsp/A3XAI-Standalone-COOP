@@ -37,7 +37,7 @@ if (!_profileLoaded) exitWith
 [] spawn X5_fnc_roadblockScheduler;
 
 diag_log format [
-    "[X5 A3XAI] Standalone bootstrap v0.9.1 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
+    "[X5 A3XAI] Standalone bootstrap v0.9.3 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
     count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
     count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []]),
