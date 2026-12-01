@@ -63,6 +63,22 @@ while {missionNamespace getVariable ["X5AI_PlayerDetectionRunning", true]} do
         };
 
         [_group, _range, _chance, _requireLOS] call X5_fnc_playerDetection;
+
+        private _target = _group getVariable ["X5AI_TargetPlayer", objNull];
+        private _lastPos = _group getVariable ["X5AI_TargetLastPos", getPosATL _leader];
+        private _lastSeen = _group getVariable ["X5AI_TargetLastSeen", -1];
+        private _memory = getNumber (_settings >> "playerDetectionMemory");
+        private _hasLiveTarget = !isNull _target && {alive _target};
+        private _hasRecentTarget = _lastSeen >= 0 && {(diag_tickTime - _lastSeen) <= _memory};
+
+        if (_hasLiveTarget || _hasRecentTarget) then
+        {
+            [_group, _target, _lastPos, true] call X5_fnc_infantryHunt;
+        }
+        else
+        {
+            [_group, objNull, _lastPos, false] call X5_fnc_infantryHunt;
+        };
     } forEach _groups;
 
     sleep (1 max _interval);
