@@ -17,8 +17,10 @@ missionNamespace setVariable ["X5AI_enemyInfantryClasses", getArray (_settings >
 missionNamespace setVariable ["X5AI_enemyVehicleClasses", getArray (_settings >> "enemyVehicleClasses")];
 missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "enemyAirClasses")];
 
+[] spawn X5_fnc_dynamicInfantryScheduler;
+
 diag_log format [
-    "[X5 A3XAI] Standalone bootstrap v0.1.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3",
+    "[X5 A3XAI] Standalone bootstrap v0.2.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
     count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
     count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []])
