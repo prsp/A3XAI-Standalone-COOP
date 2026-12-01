@@ -17,7 +17,7 @@ private _spawnMax = getNumber (_settings >> "vehicleSpawnRadiusMax");
 private _despawnDistance = getNumber (_settings >> "despawnDistance");
 private _maxPerPlayer = getNumber (_settings >> "maxVehicleGroupsPerPlayer");
 private _patrolRadius = getNumber (_settings >> "vehiclePatrolRadius");
-private _classNames = getArray (_settings >> "enemyVehicleClasses");
+private _classNames = missionNamespace getVariable ["X5AI_enemyVehicleClasses", []];
 
 if (_enabled <= 0) exitWith
 {

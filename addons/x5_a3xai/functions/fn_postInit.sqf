@@ -17,6 +17,12 @@ missionNamespace setVariable ["X5AI_enemyInfantryClasses", getArray (_settings >
 missionNamespace setVariable ["X5AI_enemyVehicleClasses", getArray (_settings >> "enemyVehicleClasses")];
 missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "enemyAirClasses")];
 
+private _profileLoaded = [] call X5_fnc_loadMapProfile;
+if (!_profileLoaded) exitWith
+{
+    diag_log "[X5 A3XAI] ERROR: Map Profile System failed to initialize.";
+};
+
 [] spawn X5_fnc_dynamicInfantryScheduler;
 [] spawn X5_fnc_staticPatrolScheduler;
 [] spawn X5_fnc_landVehiclePatrolScheduler;
@@ -26,7 +32,7 @@ missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "en
 [] spawn X5_fnc_headlessClientScheduler;
 
 diag_log format [
-    "[X5 A3XAI] Standalone bootstrap v0.8.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
+    "[X5 A3XAI] Standalone bootstrap v0.9.1 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
     count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
     count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []]),
