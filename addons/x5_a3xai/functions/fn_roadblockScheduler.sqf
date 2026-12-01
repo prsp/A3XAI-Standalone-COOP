@@ -75,10 +75,7 @@ while {missionNamespace getVariable ["X5AI_RoadblockRunning", true]} do
 
             if (_cooldownReady) then {
                 private _id = format ["RB_%1_%2", owner _player, floor diag_tickTime];
-                private _group = grpNull;
-                _group = [_player getPos [random _activationRange, random 360], _id] call X5_fnc_spawnRoadblock;
-
-                if (!isNull _group) then {
+                if (!isNull ([_player getPos [random _activationRange, random 360], _id] call X5_fnc_spawnRoadblock)) then {
                     _player setVariable ["X5AI_RoadblockLastSpawn", diag_tickTime, false];
                 };
             };
