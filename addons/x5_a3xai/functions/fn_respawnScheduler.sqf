@@ -302,10 +302,9 @@ while {missionNamespace getVariable ["X5AI_RespawnSchedulerRunning", true]} do
                 if (_debug > 0) then
                 {
                     diag_log format [
-                        "[X5 A3XAI] Respawned %1 group %2 after %3s.",
+                        "[X5 A3XAI] Respawned %1 group %2.",
                         _type,
-                        _spawnedGroup,
-                        round (diag_tickTime - (_due - 0))
+                        _spawnedGroup
                     ];
                 };
             }
