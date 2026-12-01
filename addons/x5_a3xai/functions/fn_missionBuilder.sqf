@@ -69,6 +69,30 @@ switch (_type) do {
         };
     };
 
+    case "convoy": {
+        private _convoy = [
+            _position,
+            _id
+        ] call X5_fnc_spawnConvoy;
+
+        if (!isNull _convoy) then {
+            _groups append (_convoy getOrDefault ["groups", []]);
+            _objects append (_convoy getOrDefault ["objects", []]);
+            _vehicles append (_convoy getOrDefault ["vehicles", []]);
+
+            private _actualPosition = _convoy getOrDefault ["position", _position];
+            _mission set ["position", _actualPosition];
+
+            private _route = _convoy getOrDefault ["route", []];
+            _metadata = _mission getOrDefault ["metadata", createHashMap];
+            if (_metadata isEqualType createHashMap) then {
+                _metadata set ["route", _route];
+            };
+
+            _buildSuccess = true;
+        };
+    };
+
     case "roadblock": {
         /*
           Reuse the standalone roadblock composition builder.
@@ -129,6 +153,7 @@ if !(_metadata isEqualType createHashMap) then {
 
 private _timeoutSetting = switch (_type) do {
     case "militarycamp": { "militaryCampMissionTimeout" };
+    case "convoy": { "convoyMissionTimeout" };
     default { "roadblockMissionTimeout" };
 };
 private _missionTimeout = getNumber (configFile >> "X5_A3XAI_Settings" >> _timeoutSetting);
