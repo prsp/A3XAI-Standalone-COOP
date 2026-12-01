@@ -1,0 +1,26 @@
+/*
+  Cleanup helper for X5 managed air patrols.
+*/
+params [["_group", grpNull, [grpNull]]];
+
+if (!isServer) exitWith {};
+
+private _vehicle = _group getVariable ["X5AI_PatrolVehicle", objNull];
+
+if (!isNull _vehicle) then
+{
+    _vehicle setVariable ["X5AI_ManagedVehicle", false, true];
+    deleteVehicle _vehicle;
+};
+
+{
+    if (_x getVariable ["X5AI_Managed", false]) then
+    {
+        deleteVehicle _x;
+    };
+} forEach units _group;
+
+if ((count units _group) isEqualTo 0) then
+{
+    deleteGroup _group;
+};
