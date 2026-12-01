@@ -54,11 +54,21 @@ private _isValid = {
         if (_candidate isEqualTo []) exitWith {false};
     };
 
-    if ((surfaceNormal _candidate) select 2 < _surfaceNormalMin) exitWith {false};
+    private _normal = surfaceNormal _candidate;
+    if ((count _normal) < 3) exitWith {false};
+    if ((_normal select 2) < _surfaceNormalMin) exitWith {false};
 
     for "_dir" from 0 to 315 step 45 do
     {
-        if ((surfaceNormal (_candidate getPos [5, _dir])) select 2 < _surfaceNormalMin) exitWith
+        private _samplePos = _candidate getPos [5, _dir];
+        private _sampleNormal = surfaceNormal _samplePos;
+
+        if ((count _sampleNormal) < 3) exitWith
+        {
+            _candidate = [];
+        };
+
+        if ((_sampleNormal select 2) < _surfaceNormalMin) exitWith
         {
             _candidate = [];
         };
