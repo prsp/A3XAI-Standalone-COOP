@@ -44,6 +44,9 @@ class CfgFunctions
             class playerDetectionScheduler {};
             class queueRespawn {};
             class respawnScheduler {};
+            class getHeadlessClients {};
+            class headlessClientScheduler {};
+
         };
     };
 };
