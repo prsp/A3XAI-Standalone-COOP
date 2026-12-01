@@ -96,37 +96,40 @@ _attempts = floor _attempts max 1;
 
 private _worldSize = worldSize;
 private _edgeBuffer = 100;
+private _result = [];
 
 for "_i" from 1 to _attempts do {
-    private _candidate = [
-        _origin,
-        [_minDistance, _maxDistance],
-        nil,
-        0,
-        [_roadMode, _roadSearchRange],
-        _emptyRange
-    ] call X5_fnc_shkPosGetPos;
+    if (_result isEqualTo []) then {
+        private _candidate = [
+            _origin,
+            [_minDistance, _maxDistance],
+            nil,
+            0,
+            [_roadMode, _roadSearchRange],
+            _emptyRange
+        ] call X5_fnc_shkPosGetPos;
 
-    if !(_candidate isEqualTo []) then {
-        private _x = _candidate select 0;
-        private _y = _candidate select 1;
+        if !(_candidate isEqualTo []) then {
+            private _x = _candidate select 0;
+            private _y = _candidate select 1;
 
-        /*
-          Reject candidates outside the usable map boundary.
-        */
-        if (
-            (_x >= _edgeBuffer) &&
-            (_y >= _edgeBuffer) &&
-            (_x <= (_worldSize - _edgeBuffer)) &&
-            (_y <= (_worldSize - _edgeBuffer))
-        ) then {
+            /*
+              Reject candidates outside the usable map boundary.
+            */
             if (
-                [_candidate, _missionExclusionRadius] call X5_fnc_missionLocationIsClear
-            ) exitWith {
-                _candidate
+                (_x >= _edgeBuffer) &&
+                (_y >= _edgeBuffer) &&
+                (_x <= (_worldSize - _edgeBuffer)) &&
+                (_y <= (_worldSize - _edgeBuffer))
+            ) then {
+                if (
+                    [_candidate, _missionExclusionRadius] call X5_fnc_missionLocationIsClear
+                ) then {
+                    _result = _candidate;
+                };
             };
         };
     };
 };
 
-[]
+_result
