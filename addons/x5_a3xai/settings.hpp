@@ -118,12 +118,12 @@ class X5_A3XAI_Settings
     dmsResetMissionTimeoutOnKill = 1;
     dmsMinPlayerCount = 1;
     dmsMinServerFPS = 5;
-    dmsPlayerNearBlacklist = 2000;
+    dmsPlayerNearBlacklist = 0;
     dmsMissionNearBlacklist = 2500;
-    dmsWaterNearBlacklist = 500;
-    dmsMinSurfaceNormal = 0.9;
+    dmsWaterNearBlacklist = 0;
+    dmsMinSurfaceNormal = 0.75;
     dmsMapBorder = 250;
-    dmsFindSafePosAttempts = 500;
+    dmsFindSafePosAttempts = 100;
     dmsThrottleBlacklists = 1;
     dmsAttemptsUntilThrottle = 15;
     dmsThrottleCoefficient = 0.9;
