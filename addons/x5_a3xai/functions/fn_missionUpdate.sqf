@@ -15,7 +15,7 @@ params [
 ];
 
 private _mission = [_id] call X5_fnc_missionGet;
-if (isNull _mission) exitWith {
+if (isNil "_mission") exitWith {
     diag_log format [
         "[X5 A3XAI] Mission Manager: update rejected, mission not found | %1",
         _id
