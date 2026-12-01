@@ -96,6 +96,31 @@ class X5_A3XAI_Settings
     staticMinAI_remoteArea = 2;
     staticAddAI_remoteArea = 1;
 
+    // Dynamic roadblocks. A roadblock is placed on a real road using the
+    // ported SHK_pos selector, then populated with managed infantry.
+    roadblocksEnabled = 1;
+    roadblockCheckInterval = 30;
+    roadblockActivationRange = 1200;
+    roadblockDespawnRange = 1800;
+    roadblockMaxPerPlayer = 1;
+    roadblockSpawnChance = 0.35;
+    roadblockRespawnCooldown = 900;
+    roadblockSpawnRadius = 900;
+    roadblockRoadSearchRange = 250;
+    roadblockPlayerExclusion = 250;
+    roadblockSpawnUnitRadius = 35;
+    roadblockPatrolRadius = 100;
+    roadblockMinAI = 6;
+    roadblockMaxAI = 8;
+    roadblockBarrierSpacing = 7;
+    roadblockBarrierOffset = 0;
+    roadblockUseCenterBarrier = 0;
+    roadblockBarrierClasses[] = {
+        "Land_CncBarrier_F",
+        "Land_CncBarrierMedium_F",
+        "Land_BarGate_F"
+    };
+
     enemySide = "EAST";
 
     /*
