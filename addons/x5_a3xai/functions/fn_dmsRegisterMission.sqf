@@ -25,6 +25,37 @@ if (getNumber (configFile >> "X5_A3XAI_Settings" >> "dmsMissionMarkerEnabled") >
     _mission set ["marker", _markerName];
 };
 
+if (getNumber (configFile >> "X5_A3XAI_Settings" >> "x5NotificationEnabled") > 0) then
+{
+    private _grid = mapGridPosition _pos;
+    private _showGrid = getNumber (configFile >> "X5_A3XAI_Settings" >> "x5NotificationShowGrid") > 0;
+    private _showType = getNumber (configFile >> "X5_A3XAI_Settings" >> "x5NotificationShowType") > 0;
+
+    private _typeText = if (_showType) then
+    {
+        format ["%1", _mission getOrDefault ["type", "Mission"]]
+    }
+    else
+    {
+        "MISSION"
+    };
+
+    private _message = if (_showGrid) then
+    {
+        format ["%1 has appeared. Grid: %2", _name, _grid]
+    }
+    else
+    {
+        format ["%1 has appeared.", _name]
+    };
+
+    [
+        format ["X5 NOTIFICATION | NEW %1", toUpper _typeText],
+        _message,
+        getNumber (configFile >> "X5_A3XAI_Settings" >> "x5NotificationDuration")
+    ] remoteExecCall ["X5_fnc_x5Notification", -2];
+};
+
 diag_log format [
     "[X5 A3XAI] DMS mission registered | ID=%1 | Type=%2 | Position=%3",
     _id,
