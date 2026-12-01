@@ -4,7 +4,7 @@
   Returns grpNull if rejected. Does not add HandleDamage.
 */
 params [
-    ["_side", east, [east]],
+    ["_side", east, [east, west, resistance, civilian]],
     ["_classNames", [], [[]]],
     ["_position", [0,0,0], [[]], [2,3]],
     ["_radius", 100, [0]]
