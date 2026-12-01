@@ -220,6 +220,9 @@ while {missionNamespace getVariable ["X5AI_StaticPatrolRunning", true]} do
                             _group setVariable ["X5AI_StaticAreaKey", _areaKey, true];
                             _group setVariable ["X5AI_StaticAreaName", _areaName, true];
                             _group setVariable ["X5AI_StaticAreaType", _areaType, true];
+                            _group setVariable ["X5AI_StaticCenter", _center, false];
+                            _group setVariable ["X5AI_StaticActivationRadius", _activationRadius, false];
+                            _group setVariable ["X5AI_PatrolRadius", _patrolRadius, false];
                             _group setVariable ["X5AI_StaticLastSpawn", diag_tickTime, false];
 
                             [_group, _center, _patrolRadius] call X5_fnc_staticPatrolWaypoints;
