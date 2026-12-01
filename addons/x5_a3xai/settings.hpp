@@ -98,6 +98,11 @@ class X5_A3XAI_Settings
 
     // Dynamic roadblocks. A roadblock is placed on a real road using the
     // ported SHK_pos selector, then populated with managed infantry.
+    // Dynamic Mission Framework. Mission Manager is the registry foundation;
+    // scheduler/monitor/builder are added in later phases.
+    missionSystemEnabled = 1;
+    missionMaxActive = 10;
+
     roadblocksEnabled = 1;
     roadblockCheckInterval = 30;
     roadblockActivationRange = 1200;
