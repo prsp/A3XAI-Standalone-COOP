@@ -205,6 +205,41 @@ Configuration:
 
 No Exile persistence, loot, currency/respect, HandleDamage, or upstream Headless Client ownership logic is used.
 
+## Roadblocks
+
+Roadblocks are now implemented as a standalone dynamic subsystem. The scheduler selects a real road position near an active human player through the ported SHK_pos position utility, rejects configured safe zones and positions too close to players, then creates a small roadblock composition and a managed infantry group.
+
+The current roadblock flow is:
+
+1. Pick a random position inside the configured activation radius around a human player.
+2. Use X5 SHK_pos road mode to locate the nearest valid road within the configured search range.
+3. Reject safe-zone positions and positions inside the player exclusion radius.
+4. Align the barrier objects perpendicular to the road.
+5. Spawn 6–8 validated armed infantry using the same spawn path as the normal infantry system.
+6. Assign a short cyclic patrol around the roadblock.
+7. Existing player detection/hunt behavior can operate on the roadblock group because it uses the normal managed-group metadata.
+8. Remove the roadblock and its owned objects after players leave the configured despawn range.
+
+Configuration:
+- roadblocksEnabled
+- roadblockCheckInterval
+- roadblockActivationRange
+- roadblockDespawnRange
+- roadblockMaxPerPlayer
+- roadblockSpawnChance
+- roadblockRespawnCooldown
+- roadblockSpawnRadius
+- roadblockRoadSearchRange
+- roadblockPlayerExclusion
+- roadblockSpawnUnitRadius
+- roadblockPatrolRadius
+- roadblockMinAI / roadblockMaxAI
+- roadblockBarrierSpacing
+- roadblockBarrierOffset
+- roadblockBarrierClasses[]
+
+The default barrier classes are vanilla Arma 3 objects. They are validated at runtime, so missing optional barrier classes are ignored rather than preventing the AI roadblock from spawning. The roadblock does not enter the generic X5 infantry respawn queue; its lifecycle is owned by the roadblock scheduler.
+
 ## Not yet ported
 
 - Hunting/attack behavior that consumes detected player targets
