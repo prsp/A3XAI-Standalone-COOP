@@ -92,6 +92,7 @@ private _mission = createHashMapFromArray [
     ["vehicles", []],
     ["markers", []],
     ["markerName", ""],
+    ["markerEnabled", true],
     ["unitsRemaining", 0],
     ["completionReady", false]
 ];
