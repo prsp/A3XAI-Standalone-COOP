@@ -51,6 +51,24 @@ private _vehicles = [];
 private _buildSuccess = false;
 
 switch (_type) do {
+    case "militarycamp": {
+        private _camp = [
+            _position,
+            _id
+        ] call X5_fnc_spawnMilitaryCamp;
+
+        if (!isNull _camp) then {
+            _groups append (_camp getOrDefault ["groups", []]);
+            _objects append (_camp getOrDefault ["objects", []]);
+            _vehicles append (_camp getOrDefault ["vehicles", []]);
+
+            private _actualPosition = _camp getOrDefault ["position", _position];
+            _mission set ["position", _actualPosition];
+
+            _buildSuccess = true;
+        };
+    };
+
     case "roadblock": {
         /*
           Reuse the standalone roadblock composition builder.
