@@ -64,6 +64,12 @@ _vehicle setVariable ["X5AI_PatrolGroup", _group, true];
 _vehicle setVariable ["X5AI_PatrolRadius", _patrolRadius, true];
 
 _group setVariable ["X5AI_ManagedGroup", true, true];
+_group deleteGroupWhenEmpty false;
+_group setVariable ["X5AI_VehicleClass", _vehicleClass, false];
+_group addEventHandler ["Empty", {
+    params ["_emptyGroup"];
+    [_emptyGroup] call X5_fnc_queueRespawn;
+}];
 _group setVariable ["X5AI_LandVehiclePatrol", true, true];
 _group setVariable ["X5AI_PatrolVehicle", _vehicle, true];
 _group setVariable ["X5AI_SpawnTime", diag_tickTime, false];
