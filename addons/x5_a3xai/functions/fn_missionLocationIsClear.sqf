@@ -38,10 +38,11 @@ if !([_position, 0] call X5_fnc_isSpawnSafe) exitWith {false};
   Do not place a mission on top of another active mission.
   Completed/timed-out missions are intentionally ignored.
 */
+private _missionBlocked = false;
 private _missions = [] call X5_fnc_missionList;
 
 {
-    if (_x isEqualType createHashMap) then {
+    if (!_missionBlocked && {_x isEqualType createHashMap}) then {
         private _state = _x getOrDefault ["state", "ACTIVE"];
 
         if (_state isEqualTo "ACTIVE") then {
@@ -50,14 +51,14 @@ private _missions = [] call X5_fnc_missionList;
             if (
                 (count _existingPosition >= 2) &&
                 {(_position distance2D _existingPosition) < _missionExclusionRadius}
-            ) exitWith {
-                _position = [];
+            ) then {
+                _missionBlocked = true;
             };
         };
     };
 } forEach _missions;
 
-if (_position isEqualTo []) exitWith {false};
+if (_missionBlocked) exitWith {false};
 
 /*
   Avoid spawning the mission directly beside a player.
@@ -65,11 +66,11 @@ if (_position isEqualTo []) exitWith {false};
   player may be closer to the candidate than the origin player.
 */
 if (_playerExclusionRadius > 0) then {
-    private _nearPlayers = allPlayers select {
+    private _nearPlayer = allPlayers findIf {
         alive _x && {(_x distance2D _position) < _playerExclusionRadius}
     };
 
-    if (count _nearPlayers > 0) exitWith {false};
+    if (_nearPlayer >= 0) exitWith {false};
 };
 
 true
