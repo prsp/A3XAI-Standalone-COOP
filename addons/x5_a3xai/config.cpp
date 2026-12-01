@@ -37,6 +37,9 @@ class CfgFunctions
             class spawnLandVehiclePatrol {};
             class cleanupLandVehiclePatrol {};
             class landVehiclePatrolScheduler {};
+            class spawnAirVehiclePatrol {};
+            class cleanupAirVehiclePatrol {};
+            class airVehiclePatrolScheduler {};
         };
     };
 };
