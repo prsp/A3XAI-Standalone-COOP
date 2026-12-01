@@ -5,6 +5,7 @@
 params [["_group", grpNull, [grpNull]]];
 
 if (!isServer || {isNull _group}) exitWith {false};
+_group setVariable ["X5AI_NoRespawn", true, false];
 
 {
     if (_x getVariable ["X5AI_Managed", false]) then
