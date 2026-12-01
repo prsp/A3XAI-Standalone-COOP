@@ -30,6 +30,7 @@ if !(_markers isEqualType []) then {
 };
 
 private _markerName = format ["X5AI_Mission_%1", _id];
+_mission set ["markerEnabled", true];
 private _existingMarker = markerShape _markerName;
 
 if (_existingMarker isEqualTo "") then {
