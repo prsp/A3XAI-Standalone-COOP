@@ -45,7 +45,7 @@ private _missions = [] call X5_fnc_missionList;
     if (!_missionBlocked && {_x isEqualType createHashMap}) then {
         private _state = _x getOrDefault ["state", "ACTIVE"];
 
-        if (_state isEqualTo "ACTIVE") then {
+        if (_state in ["BUILDING", "ACTIVE"]) then {
             private _existingPosition = _x getOrDefault ["position", []];
 
             if (
