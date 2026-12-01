@@ -1,4 +1,4 @@
-/*
+X5_DMS_SAFE_POS_SEARCH: {/*
   X5 DMS-style safe-position finder.
   Adapted from the DMS blacklist/throttling concept without Exile dependencies.
 */
@@ -20,6 +20,7 @@ private _minThrottleDistance = getNumber (_settings >> "dmsMinThrottledDistance"
 
 private _worldSize = worldSize;
 private _missions = missionNamespace getVariable ["X5AI_DMS_Missions", []];
+private _foundPosition = [];
 
 for "_attempt" from 1 to _attemptMax do
 {
@@ -44,8 +45,7 @@ for "_attempt" from 1 to _attemptMax do
 
         private _valid = true;
 
-        // DMS-style water check: reject the candidate itself and positions
-        // around it, matching the original 8-direction sampling concept.
+        // Reject the candidate itself and the surrounding 8 directions if water is nearby.
         if (_waterLimit > 0) then
         {
             if (surfaceIsWater _candidate) then
@@ -64,12 +64,13 @@ for "_attempt" from 1 to _attemptMax do
             };
         };
 
-        // DMS checks the candidate and its immediate surroundings for slope.
+        // Candidate slope check.
         if (_valid && {(surfaceNormal _candidate) select 2 < _surfaceNormalMin}) then
         {
             _valid = false;
         };
 
+        // Surrounding slope checks.
         if (_valid) then
         {
             for "_dir" from 0 to 359 step 45 do
@@ -81,6 +82,7 @@ for "_attempt" from 1 to _attemptMax do
             };
         };
 
+        // Player blacklist.
         if (_valid) then
         {
             {
@@ -91,10 +93,12 @@ for "_attempt" from 1 to _attemptMax do
             } forEach (allPlayers select {alive _x});
         };
 
+        // Existing mission blacklist.
         if (_valid) then
         {
             {
                 private _mPos = _x getOrDefault ["position", []];
+
                 if !(_mPos isEqualTo []) then
                 {
                     if (_candidate distance2D _mPos < _missionLimit) exitWith
@@ -105,18 +109,22 @@ for "_attempt" from 1 to _attemptMax do
             } forEach _missions;
         };
 
-        if (_valid) exitWith
+        if (_valid) then
         {
+            _foundPosition = _candidate;
+
             diag_log format [
                 "[X5 A3XAI] DMS safe position found | Attempt=%1 | Position=%2",
                 _attempt,
-                _candidate
+                _foundPosition
             ];
 
-            _candidate
+            breakOut "X5_DMS_SAFE_POS_SEARCH";
         };
     };
 };
+
+if !(_foundPosition isEqualTo []) exitWith {_foundPosition};
 
 diag_log format [
     "[X5 A3XAI] DMS safe position search failed after %1 attempts.",
@@ -124,3 +132,4 @@ diag_log format [
 ];
 
 []
+};
