@@ -25,7 +25,12 @@ private _valid = _classNames select {
     _x isEqualType "" &&
     {_x != ""} &&
     {isClass (configFile >> "CfgVehicles" >> _x)} &&
-    {(getNumber (configFile >> "CfgVehicles" >> _x >> "scope")) >= 1}
+    {(getNumber (configFile >> "CfgVehicles" >> _x >> "scope")) >= 1} &&
+    {private _weapons = getArray (configFile >> "CfgVehicles" >> _x >> "weapons");
+     if (_weapons isEqualTo []) then {_weapons = getArray (configFile >> "CfgVehicles" >> _x >> "respawnWeapons")};
+     private _hasFirearm = false;
+     {_w = configFile >> "CfgWeapons" >> _x; if (isClass _w && {getNumber (_w >> "type") in [1,2,4]}) exitWith {_hasFirearm = true}} forEach _weapons;
+     _hasFirearm}
 };
 
 if (_valid isEqualTo []) exitWith
