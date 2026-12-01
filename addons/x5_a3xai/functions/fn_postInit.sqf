@@ -31,6 +31,12 @@ if (!_profileLoaded) exitWith
 [] spawn X5_fnc_respawnScheduler;
 [] spawn X5_fnc_headlessClientScheduler;
 
+private _dmsEnabled = getNumber (_settings >> "dmsEnabled");
+if (_dmsEnabled > 0) then
+{
+    [] spawn X5_fnc_dmsInit;
+};
+
 diag_log format [
     "[X5 A3XAI] Standalone bootstrap v0.9.3 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
