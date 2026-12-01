@@ -61,7 +61,7 @@ switch (_type) do {
             _id
         ] call X5_fnc_spawnMilitaryCamp;
 
-        if (!isNull _camp) then {
+        if (_camp isEqualType createHashMap) then {
             _groups append (_camp getOrDefault ["groups", []]);
             _objects append (_camp getOrDefault ["objects", []]);
             _vehicles append (_camp getOrDefault ["vehicles", []]);
