@@ -104,6 +104,18 @@ class X5_A3XAI_Settings
     missionMaxActive = 10;
     missionMonitorCheckInterval = 5;
 
+    // Mission Location System.
+    // A candidate must stay outside safe zones, active mission areas,
+    // and the immediate player exclusion radius.
+    missionLocationMinDistance = 600;
+    missionLocationMaxDistance = 2500;
+    missionLocationExclusionRadius = 500;
+    missionLocationPlayerExclusion = 300;
+    missionLocationSearchAttempts = 30;
+    missionLocationRoadMode = 0;
+    missionLocationRoadSearchRange = 200;
+    missionLocationEmptySpaceRange = 50;
+
     roadblocksEnabled = 1;
     roadblockCheckInterval = 30;
     roadblockActivationRange = 1200;
