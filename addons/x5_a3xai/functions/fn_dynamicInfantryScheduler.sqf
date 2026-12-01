@@ -17,6 +17,8 @@ private _spawnMin = getNumber (_settings >> "infantrySpawnRadiusMin");
 private _spawnMax = getNumber (_settings >> "infantrySpawnRadiusMax");
 private _despawnDistance = getNumber (_settings >> "despawnDistance");
 private _maxGroupsPerPlayer = getNumber (_settings >> "maxInfantryGroupsPerPlayer");
+private _minAI = getNumber (_settings >> "dynamicInfantryMinAI");
+private _maxAI = getNumber (_settings >> "dynamicInfantryMaxAI");
 private _classNames = missionNamespace getVariable ["X5AI_enemyInfantryClasses", []];
 private _enemySide = missionNamespace getVariable ["X5AI_enemySide", east];
 
@@ -33,8 +35,8 @@ if (_classNames isEqualTo []) exitWith
 };
 
 diag_log format [
-    "[X5 A3XAI] Dynamic infantry scheduler started | radius %1-%2m | max groups/player %3 | interval %4s",
-    _spawnMin, _spawnMax, _maxGroupsPerPlayer, _checkInterval
+    "[X5 A3XAI] Dynamic infantry scheduler started | radius %1-%2m | squad size %3-%4 | max groups/player %5 | interval %6s",
+    _spawnMin, _spawnMax, _minAI, _maxAI, _maxGroupsPerPlayer, _checkInterval
 ];
 
 while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
@@ -98,11 +100,13 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
 
                 if !(_spawnPosition isEqualTo []) then
                 {
+                    private _groupSize = _minAI + floor (random ((_maxAI - _minAI) max 1));
                     private _group = [
                         _enemySide,
                         _classNames,
                         _spawnPosition,
-                        25
+                        25,
+                        _groupSize
                     ] call X5_fnc_spawnInfantryGroup;
 
                     if (!isNull _group) then
