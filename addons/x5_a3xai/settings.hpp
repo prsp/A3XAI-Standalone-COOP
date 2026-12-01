@@ -23,6 +23,10 @@ class X5_A3XAI_Settings
     vehiclePatrolCheckInterval = 45;
     vehiclePatrolRadius = 800;
     maxAirGroupsPerPlayer = 1;
+    airPatrolsEnabled = 1;
+    airPatrolCheckInterval = 45;
+    airDespawnDistance = 3000;
+    airPatrolRadius = 1800;
     spawnCheckInterval = 45;
     despawnDistance = 1800;
     minPlayersForSpawn = 1;
