@@ -34,6 +34,8 @@ class CfgFunctions
             class dynamicInfantryScheduler {};
             class staticPatrolScheduler {};
             class staticPatrolWaypoints {};
+            class infantryPatrolWaypoints {};
+            class infantryHunt {};
             class spawnLandVehiclePatrol {};
             class cleanupLandVehiclePatrol {};
             class landVehiclePatrolScheduler {};
