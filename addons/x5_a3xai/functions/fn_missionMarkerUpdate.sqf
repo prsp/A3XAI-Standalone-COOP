@@ -18,6 +18,9 @@ if (_id isEqualTo "") exitWith {""};
 private _mission = [_id] call X5_fnc_missionGet;
 if (isNil "_mission") exitWith {""};
 
+private _markerEnabled = _mission getOrDefault ["markerEnabled", true];
+if (!_markerEnabled) exitWith {""};
+
 private _markerName = _mission getOrDefault ["markerName", ""];
 if (_markerName isEqualTo "") then {
     _markerName = [_id] call X5_fnc_missionMarkerCreate;
