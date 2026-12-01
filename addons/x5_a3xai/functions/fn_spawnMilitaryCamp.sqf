@@ -200,11 +200,16 @@ private _result = createHashMapFromArray [
     ["vehicles", _vehicles]
 ];
 
+private _unitCount = 0;
+{
+    _unitCount = _unitCount + (count units _x);
+} forEach _groups;
+
 diag_log format [
     "[X5 A3XAI] Military Camp %1 spawned | groups %2 | units %3 | objects %4 | vehicles %5",
     _missionId,
     count _groups,
-    ({count units _x} count _groups),
+    _unitCount,
     count _objects,
     count _vehicles
 ];
