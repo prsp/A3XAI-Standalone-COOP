@@ -31,6 +31,7 @@ class CfgFunctions
             class applyLoadout {};
             class spawnInfantryGroup {};
             class cleanupGroup {};
+            class dynamicInfantryScheduler {};
         };
     };
 };
