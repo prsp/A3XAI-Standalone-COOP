@@ -96,6 +96,39 @@ class X5_A3XAI_Settings
 
     enemySide = "EAST";
 
+    /*
+      Map Profile System.
+      The active profile is selected from worldName at server startup.
+      Faction discovery converts the profile faction IDs into concrete
+      CfgVehicles classnames, so spawn schedulers do not hardcode a map's
+      unit/vehicle/air class list.
+
+      Default/Altis/Stratis: Vanilla CSAT (OPF_F)
+      Tanoa: CSAT Pacific (OPF_T_F)
+      Unknown maps: Default profile
+    */
+    class X5_A3XAI_MapProfiles
+    {
+        class Default
+        {
+            enemySide = "EAST";
+            infantryFactions[] = {"OPF_F"};
+            vehicleFactions[] = {"OPF_F"};
+            airFactions[] = {"OPF_F"};
+        };
+
+        class Altis : Default {};
+        class Stratis : Default {};
+
+        class Tanoa
+        {
+            enemySide = "EAST";
+            infantryFactions[] = {"OPF_T_F"};
+            vehicleFactions[] = {"OPF_T_F"};
+            airFactions[] = {"OPF_T_F"};
+        };
+    };
+
     // Vanilla CSAT examples; replace/extend with CUP and/or RHS faction classes.
     enemyInfantryClasses[] =
     {

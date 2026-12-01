@@ -11,7 +11,7 @@ class CfgPatches
         requiredAddons[] = {"A3_Data_F"};
         units[] = {};
         weapons[] = {};
-        version = "0.8.1";
+        version = "0.9.0";
     };
 };
 
@@ -28,6 +28,7 @@ class CfgFunctions
                 postInit = 1;
             };
             class isSpawnSafe {};
+            class loadMapProfile {};
             class applyLoadout {};
             class spawnInfantryGroup {};
             class cleanupGroup {};

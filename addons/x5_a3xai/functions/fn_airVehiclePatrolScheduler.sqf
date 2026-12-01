@@ -17,7 +17,7 @@ private _spawnMax = getNumber (_settings >> "airSpawnRadiusMax");
 private _despawnDistance = getNumber (_settings >> "airDespawnDistance");
 private _maxPerPlayer = getNumber (_settings >> "maxAirGroupsPerPlayer");
 private _patrolRadius = getNumber (_settings >> "airPatrolRadius");
-private _classes = getArray (_settings >> "enemyAirClasses");
+private _classes = missionNamespace getVariable ["X5AI_enemyAirClasses", []];
 
 if (_enabled <= 0) exitWith
 {
