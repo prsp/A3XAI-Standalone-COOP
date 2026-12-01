@@ -100,7 +100,7 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
 
                 if !(_spawnPosition isEqualTo []) then
                 {
-                    private _groupSize = _minAI + floor (random ((_maxAI - _minAI) max 1));
+                    private _groupSize = _minAI + floor (random ((_maxAI - _minAI + 1) max 1));
                     private _group = [
                         _enemySide,
                         _classNames,
