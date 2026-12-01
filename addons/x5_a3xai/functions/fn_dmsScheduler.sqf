@@ -141,7 +141,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                         private _mission = [
                             _missionId,
                             _missionType,
-                            _safePosition
+                            _position
                         ] call X5_fnc_dmsSpawnMission;
 
                         if (_mission isEqualType createHashMap) then
@@ -161,7 +161,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                                 "[X5 A3XAI] DMS mission spawned | ID=%1 | Type=%2 | Pos=%3 | Active=%4/%5",
                                 _missionId,
                                 _missionType,
-                                _safePosition,
+                                _position,
                                 _activeCount + 1,
                                 _maxActive
                             ];
