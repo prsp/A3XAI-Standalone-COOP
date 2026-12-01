@@ -150,6 +150,9 @@ while {true} do {
                         };
                     };
                 };
+
+                // Publish the final state/count for this monitor tick.
+                [_id] call X5_fnc_missionMarkerUpdate;
             };
         };
     } forEach _missions;
