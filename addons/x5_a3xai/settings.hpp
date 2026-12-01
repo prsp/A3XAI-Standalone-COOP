@@ -109,8 +109,9 @@ class X5_A3XAI_Settings
     // is responsible for changing BUILDING -> ACTIVE and spawning content.
     missionSchedulerCheckInterval = 30;
     missionSpawnChance = 1.0;
-    missionTypes[] = {"Roadblock"};
+    missionTypes[] = {"Roadblock", "MilitaryCamp"};
     roadblockMissionTimeout = 1800;
+    militaryCampMissionTimeout = 2700;
 
     // Mission Location System.
     // A candidate must stay outside safe zones, active mission areas,
