@@ -56,15 +56,27 @@ while {missionNamespace getVariable ["X5AI_AirVehiclePatrolRunning", true]} do
         private _group = _x;
         private _vehicle = _group getVariable ["X5AI_PatrolVehicle", objNull];
 
-        if (isNull _vehicle || {!alive _vehicle} || {(count units _group) isEqualTo 0}) then
+        if (isNull _vehicle || {!alive _vehicle}) then
         {
-            if (!isNull _vehicle) then {deleteVehicle _vehicle};
+            if !(_group getVariable ["X5AI_NoRespawn", false]) then
+            {
+                [_group] call X5_fnc_queueRespawn;
+            };
             {
                 if (_x getVariable ["X5AI_Managed", false]) then {deleteVehicle _x};
             } forEach units _group;
-            deleteGroup _group;
+            if ((count units _group) isEqualTo 0 && {!(_group getVariable ["X5AI_RespawnQueued", false])}) then
+            {
+                deleteGroup _group;
+            };
         }
         else
+        {
+            if ((count units _group) isEqualTo 0) then
+            {
+                // Empty managed groups are waiting for the respawn queue.
+            }
+            else
         {
             private _nearPlayer = _players findIf {
                 _x distance2D (getPosATL _vehicle) <= _despawnDistance
@@ -85,7 +97,7 @@ while {missionNamespace getVariable ["X5AI_AirVehiclePatrolRunning", true]} do
             private _active = allGroups select {
                 _x getVariable ["X5AI_AirVehiclePatrol", false] &&
                 {_x getVariable ["X5AI_SpawnOwner", objNull] isEqualTo _player} &&
-                {(count units _x) > 0}
+                {(count units _x) > 0 || {_x getVariable ["X5AI_RespawnQueued", false]}}
             };
 
             if ((count _active) < _maxPerPlayer) then
