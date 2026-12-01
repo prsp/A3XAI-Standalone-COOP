@@ -48,6 +48,10 @@ private _position = _mission getOrDefault ["position", [0,0,0]];
 private _groups = [];
 private _objects = [];
 private _vehicles = [];
+private _metadata = _mission getOrDefault ["metadata", createHashMap];
+if !(_metadata isEqualType createHashMap) then {
+    _metadata = createHashMap;
+};
 private _buildSuccess = false;
 
 switch (_type) do {
@@ -84,10 +88,7 @@ switch (_type) do {
             _mission set ["position", _actualPosition];
 
             private _route = _convoy getOrDefault ["route", []];
-            _metadata = _mission getOrDefault ["metadata", createHashMap];
-            if (_metadata isEqualType createHashMap) then {
-                _metadata set ["route", _route];
-            };
+            _metadata set ["route", _route];
 
             _buildSuccess = true;
         };
@@ -144,11 +145,6 @@ if (!_buildSuccess) exitWith {
 
     [_id] call X5_fnc_missionUnregister;
     false
-};
-
-private _metadata = _mission getOrDefault ["metadata", createHashMap];
-if !(_metadata isEqualType createHashMap) then {
-    _metadata = createHashMap;
 };
 
 private _timeoutSetting = switch (_type) do {
