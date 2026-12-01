@@ -17,6 +17,10 @@ missionNamespace setVariable ["X5AI_enemyInfantryClasses", getArray (_settings >
 missionNamespace setVariable ["X5AI_enemyVehicleClasses", getArray (_settings >> "enemyVehicleClasses")];
 missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "enemyAirClasses")];
 
+if (getNumber (_settings >> "missionSystemEnabled") > 0) then {
+    [] call X5_fnc_missionManagerInit;
+};
+
 private _profileLoaded = [] call X5_fnc_loadMapProfile;
 if (!_profileLoaded) exitWith
 {
