@@ -164,6 +164,7 @@ for "_i" from 0 to (_vehicleCount - 1) do {
 
         if (!isNull _vehicle) then {
             _vehicle setDir (getDir _vehicle);
+            createVehicleCrew _vehicle;
             _vehicle setVariable ["X5AI_MissionId", _missionId, true];
             _vehicle setVariable ["X5AI_MilitaryCampVehicle", true, true];
             _vehicles pushBack _vehicle;
