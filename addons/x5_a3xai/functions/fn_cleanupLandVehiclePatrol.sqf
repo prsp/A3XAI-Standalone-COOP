@@ -15,7 +15,7 @@ if (!isNull _vehicle) then
 };
 
 {
-    if (_x getVariable ["X5AI_Managed", false] then
+    if (_x getVariable ["X5AI_Managed", false]) then
     {
         deleteVehicle _x;
     };
