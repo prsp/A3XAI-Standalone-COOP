@@ -11,7 +11,7 @@ class CfgPatches
         requiredAddons[] = {"A3_Data_F"};
         units[] = {};
         weapons[] = {};
-        version = "0.2.0";
+        version = "0.4.0";
     };
 };
 
@@ -34,6 +34,9 @@ class CfgFunctions
             class dynamicInfantryScheduler {};
             class staticPatrolScheduler {};
             class staticPatrolWaypoints {};
+            class spawnLandVehiclePatrol {};
+            class cleanupLandVehiclePatrol {};
+            class landVehiclePatrolScheduler {};
         };
     };
 };
