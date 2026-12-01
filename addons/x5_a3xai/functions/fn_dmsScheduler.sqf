@@ -113,12 +113,19 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                         ];
                     };
 
-                    private _safePosition = [];
-                    _safePosition = [] call X5_fnc_dmsFindSafePos;
+                    missionNamespace setVariable ["X5AI_DMS_SafePosition", []];
 
-                    if ((count _safePosition) isEqualTo 0) then
+                    missionNamespace setVariable [
+                        "X5AI_DMS_SafePosition",
+                        [] call X5_fnc_dmsFindSafePos
+                    ];
+
+                    if (
+                        (missionNamespace getVariable ["X5AI_DMS_SafePosition", []]) isEqualTo []
+                    ) then
                     {
                         diag_log "[X5 A3XAI] DMS safe-position search failed; retrying in 30 seconds.";
+
                         missionNamespace setVariable [
                             "X5AI_DMS_NextSpawnTime",
                             diag_tickTime + 30
@@ -126,6 +133,11 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                     }
                     else
                     {
+                        private _position = missionNamespace getVariable [
+                            "X5AI_DMS_SafePosition",
+                            []
+                        ];
+
                         private _mission = [
                             _missionId,
                             _missionType,
