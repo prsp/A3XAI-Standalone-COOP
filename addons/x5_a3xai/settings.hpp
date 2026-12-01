@@ -58,6 +58,17 @@ class X5_A3XAI_Settings
     // Keep last-known target information for this many seconds.
     playerDetectionMemory = 120;
 
+    // Standalone AI group respawn queue.
+    respawnCheckInterval = 5;
+    respawnInfantryMin = 180;
+    respawnInfantryVariance = 120;
+    respawnStaticMin = 300;
+    respawnStaticVariance = 120;
+    respawnLandMin = 300;
+    respawnLandVariance = 180;
+    respawnAirMin = 420;
+    respawnAirVariance = 180;
+
     staticSpawnsEnabled = 1;
     staticActivationBuffer = 250;
     staticCheckInterval = 30;
