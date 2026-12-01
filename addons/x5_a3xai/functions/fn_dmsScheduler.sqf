@@ -28,12 +28,35 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
 
     private _nextSpawn = missionNamespace getVariable ["X5AI_DMS_NextSpawnTime", _now + 999999];
 
-    if (
-        _activeCount < _maxActive
-        && {_now >= _nextSpawn}
-        && {diag_fps >= _minFPS}
-        && {_playerCount >= _minPlayers}
-    ) then
+    private _debug = getNumber (_settings >> "dmsDebug") > 0;
+    if (_debug && {floor (_now) mod 30 < 5}) then
+    {
+        diag_log format [
+            "[X5 A3XAI] DMS scheduler | running=%1 | active=%2/%3 | players=%4 | fps=%5 | nextSpawnIn=%6s | types=%7",
+            missionNamespace getVariable ["X5AI_DMS_Running", false],
+            _activeCount,
+            _maxActive,
+            _playerCount,
+            diag_fps,
+            ((_nextSpawn - _now) max 0),
+            getArray (_settings >> "dmsMissionTypes")
+        ];
+    }
+
+    if (_activeCount < _maxActive && {_now >= _nextSpawn}) then
+    {
+        if (diag_fps < _minFPS) then
+        {
+            if (_debug) then {diag_log format ["[X5 A3XAI] DMS waiting: server FPS %1 < minimum %2.", diag_fps, _minFPS];};
+        }
+        else
+        {
+            if (_playerCount < _minPlayers) then
+            {
+                if (_debug) then {diag_log format ["[X5 A3XAI] DMS waiting: players %1 < minimum %2.", _playerCount, _minPlayers];};
+            }
+            else
+            {
     {
         private _missionTypes = getArray (_settings >> "dmsMissionTypes");
 
@@ -93,6 +116,8 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
             {
                 diag_log "[X5 A3XAI] DMS safe-position search failed; retrying in 30 seconds.";
                 missionNamespace setVariable ["X5AI_DMS_NextSpawnTime", diag_tickTime + 30];
+            };
+        };
             };
         };
     };
