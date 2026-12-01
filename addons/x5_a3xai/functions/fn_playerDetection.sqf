@@ -81,10 +81,15 @@ if (_candidates isEqualTo []) then
 }
 else
 {
-    _candidates sort true;
-    if ((count _candidates) > _maxCandidates) then
+    // Sort by distance explicitly. A plain object sort would sort by
+    // object identity rather than spatial proximity.
+    private _ranked = _candidates apply {
+        [_leader distance2D _x, _x]
+    };
+    _ranked sort true;
+    if ((count _ranked) > _maxCandidates) then
     {
-        _candidates resize _maxCandidates;
+        _ranked resize _maxCandidates;
     };
 
     private _target = objNull;
@@ -92,8 +97,8 @@ else
     private _targetVisible = false;
 
     {
-        private _player = _x;
-        private _distance = _leader distance2D _player;
+        private _player = _x select 1;
+        private _distance = _x select 0;
         private _visible = true;
 
         if (_requireLOS > 0) then
@@ -105,10 +110,7 @@ else
                     _leader,
                     _player,
                     true,
-                    1,
-                    "VIEW",
-                    "FIRE",
-                    true
+                    1
                 ]
             ) isEqualTo [];
         };
