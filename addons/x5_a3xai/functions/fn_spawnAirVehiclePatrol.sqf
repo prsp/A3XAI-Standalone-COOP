@@ -73,9 +73,8 @@ _group setCombatMode "YELLOW";
 _group allowFleeing 0;
 _group setSpeedMode "FULL";
 
-_vehicle flyInHeight [
-    if (_vehicleClass isKindOf "Plane") then {800 + random 400} else {250 + random 150}
-];
+private _flightHeight = if (_vehicleClass isKindOf "Plane") then {800 + random 400} else {250 + random 150};
+_vehicle flyInHeight _flightHeight;
 
 private _wpCount = 4;
 for "_i" from 0 to (_wpCount - 1) do
