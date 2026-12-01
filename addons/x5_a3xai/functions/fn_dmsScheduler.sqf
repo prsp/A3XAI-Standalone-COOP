@@ -57,8 +57,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
             }
             else
             {
-    {
-        private _missionTypes = getArray (_settings >> "dmsMissionTypes");
+                private _missionTypes = getArray (_settings >> "dmsMissionTypes");
 
         if !(_missionTypes isEqualTo []) then
         {
