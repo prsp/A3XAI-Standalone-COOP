@@ -101,8 +101,7 @@ private _result = [];
 for "_i" from 1 to _attempts do {
     if (_result isEqualTo []) then {
         private _candidate = [];
-
-        _candidate = [
+        private _candidateResult = [
             _origin,
             [_minDistance, _maxDistance],
             [0,360],
@@ -110,6 +109,10 @@ for "_i" from 1 to _attempts do {
             [_roadMode, _roadSearchRange],
             _emptyRange
         ] call X5_fnc_shkPosGetPos;
+
+        if !(isNil "_candidateResult") then {
+            _candidate = _candidateResult;
+        };
 
         if !(_candidate isEqualTo []) then {
             private _x = _candidate select 0;
