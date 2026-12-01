@@ -141,6 +141,6 @@ No Exile persistence, loot, currency/respect, HandleDamage, or upstream Headless
 
 - Hunting/attack behavior that consumes detected player targets
 - UAV/UGV patrol systems
-- Full upstream respawn queue behavior
+- Full upstream trigger/blacklist respawn semantics
 - Headless Client ownership transfer
 - Remaining upstream random/custom spawn systems
