@@ -84,10 +84,7 @@ while {missionNamespace getVariable ["X5AI_HeadlessSchedulerRunning", true]} do
             {
                 private _group = _x;
 
-                if (_hcLoads isEqualTo []) then
-                {
-                    break;
-                };
+                if (_hcLoads isEqualTo []) exitWith {};
 
                 private _targetIndex = 0;
                 private _targetLoad = (_hcLoads select 0) select 1;
