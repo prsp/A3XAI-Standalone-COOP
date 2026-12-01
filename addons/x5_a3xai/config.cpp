@@ -51,6 +51,9 @@ class CfgFunctions
             class respawnScheduler {};
             class getHeadlessClients {};
             class headlessClientScheduler {};
+            class shkPos {};
+            class shkPosGetPos {};
+            class shkPosGetPosCore {};
 
         };
     };
