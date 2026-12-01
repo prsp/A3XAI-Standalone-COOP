@@ -91,7 +91,8 @@ private _mission = createHashMapFromArray [
     ["objects", []],
     ["vehicles", []],
     ["markers", []],
-    ["unitsRemaining", 0]
+    ["unitsRemaining", 0],
+    ["completionReady", false]
 ];
 
 _registry set [_id, _mission];
