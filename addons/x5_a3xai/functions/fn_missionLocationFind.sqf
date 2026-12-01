@@ -103,7 +103,7 @@ for "_i" from 1 to _attempts do {
         private _candidate = [
             _origin,
             [_minDistance, _maxDistance],
-            nil,
+            [0,360],
             0,
             [_roadMode, _roadSearchRange],
             _emptyRange
