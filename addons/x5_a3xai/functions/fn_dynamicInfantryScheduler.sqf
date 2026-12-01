@@ -54,9 +54,12 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
         if ((count units _group) > 0) then
         {
             private _groupPos = getPosATL (leader _group);
+            private _isMissionGroup = _group getVariable ["X5AI_MissionId", ""] != "";
             private _nearPlayer = _humanPlayers findIf {_x distance2D _groupPos <= _despawnDistance};
 
-            if (_nearPlayer < 0) then
+            // DMS mission groups are owned by the mission lifecycle, not the
+            // generic dynamic infantry despawn system.
+            if (!_isMissionGroup && {_nearPlayer < 0}) then
             {
                 [_group] call X5_fnc_cleanupGroup;
             };
