@@ -25,7 +25,7 @@ missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "en
 [] spawn X5_fnc_respawnScheduler;
 
 diag_log format [
-    "[X5 A3XAI] Standalone bootstrap v0.6.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
+    "[X5 A3XAI] Standalone bootstrap v0.7.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
     missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
     count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
     count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []]),
