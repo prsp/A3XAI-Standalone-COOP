@@ -30,6 +30,7 @@ if (!_profileLoaded) exitWith
 [] spawn X5_fnc_playerDetectionScheduler;
 [] spawn X5_fnc_respawnScheduler;
 [] spawn X5_fnc_headlessClientScheduler;
+[] spawn X5_fnc_roadblockScheduler;
 
 diag_log format [
     "[X5 A3XAI] Standalone bootstrap v0.9.1 | Safe markers: %1 | Infantry: %2 | Vehicles: %3 | Air: %4 | Player detection: %5 | Respawn: %6",
