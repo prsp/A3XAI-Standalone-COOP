@@ -132,7 +132,7 @@ else
             _targetDistance = _distance;
             _targetVisible = _visible;
         };
-    } forEach _candidates;
+    } forEach _ranked;
 
     if (isNull _target) then
     {
