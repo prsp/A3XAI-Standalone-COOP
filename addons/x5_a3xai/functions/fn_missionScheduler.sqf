@@ -83,6 +83,8 @@ while {missionNamespace getVariable ["X5AI_MissionSchedulerRunning", true]} do {
 
                         private _name = switch (toLower _type) do {
                             case "roadblock": {"Military Roadblock"};
+                            case "militarycamp": {"Military Camp"};
+                            case "convoy": {"Enemy Convoy"};
                             default {_type};
                         };
 
