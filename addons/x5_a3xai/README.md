@@ -82,6 +82,74 @@ Headless Clients are explicitly excluded from the player target list. This follo
 No player client code, publicVariable spam, Exile dependency, loot system, currency/respect system or `HandleDamage` handler is used.
 
 
+
+## Headless Client AI offloading
+
+The standalone port now supports server-authoritative Headless Client load balancing for X5-managed AI groups.
+
+The implementation uses Arma 3's native group locality system. The server discovers connected HC slots by configured mission object variable names, then uses `setGroupOwner` to move eligible X5-managed groups to the least-loaded HC. Only groups created/marked by X5 are eligible; groups containing players and groups explicitly marked `X5AI_HCKeepServer` are excluded.
+
+Configuration:
+- `headlessClientEnabled`
+- `headlessClientNames[]`
+- `headlessCheckInterval`
+- `headlessTransferDelay`
+- `headlessRebalance`
+- `headlessMaxGroupsPerClient`
+
+Default:
+```cpp
+headlessClientEnabled = 1;
+headlessClientNames[] = {"HC1", "HC2"};
+headlessCheckInterval = 15;
+headlessTransferDelay = 30;
+headlessRebalance = 1;
+headlessMaxGroupsPerClient = 0;
+```
+
+### Mission setup
+
+Create one playable **Headless Client** slot per HC in Eden and give the slots the exact variable names configured in `headlessClientNames[]`, for example `HC1` and `HC2`.
+
+The HC must be started with Arma's `-client` mode and must be allowed by the dedicated server's `headlessClients[]` configuration. If the HC runs on the same machine/LAN as the server, its address should also be included in `localClient[]` as appropriate.
+
+The HC does not need to run a separate X5 spawning script. X5 continues to spawn and manage AI from the server, then transfers eligible groups to the connected HC after the configured startup delay.
+
+### Distribution model
+
+```text
+Dedicated Server
+      |
+      +-- X5 Spawn / Detection / Respawn
+      |
+      +-- Managed Group A ----> HC1
+      +-- Managed Group B ----> HC2
+      +-- Managed Group C ----> HC1
+      +-- Managed Group D ----> HC2
+```
+
+With `headlessRebalance = 1`, the scheduler chooses the HC with the lowest current X5-managed group count. `headlessMaxGroupsPerClient = 0` means unlimited X5 groups per HC; set a positive value to cap each HC.
+
+When an HC is unavailable, new AI remains on the server. When an HC disconnects, the engine normally returns ownership to the server; the scheduler does not attempt to transfer a group to a nonexistent client.
+
+### Locality rules
+
+The scheduler intentionally does **not** transfer:
+- player groups
+- non-X5 mission AI
+- groups with `X5AI_HCKeepServer = true`
+- groups currently waiting in the X5 respawn queue
+
+All locality-sensitive spawn setup is completed before transfer. This is important because `setGroupOwner` changes group locality, and commands that depend on locality may need to be reapplied on the new owner.
+
+This system is a standalone replacement for the upstream A3XAI/Exile HC ownership layer. It does not use Exile HC classes, Exile group ownership, database state, or Exile mission callbacks.
+
+### Important server configuration
+
+The mission PBO alone cannot authorize an HC connection. The dedicated server must allow the HC's IP address in `headlessClients[]`; `localClient[]` is used for the low-latency/unrestricted-bandwidth case described by Bohemia Interactive's HC documentation.
+
+See the official Arma 3 Headless Client documentation for the server/HC startup and `server.cfg` requirements.
+
 ## Cleanup and respawn system
 
 The standalone port now has a dedicated cleanup/respawn subsystem replacing the upstream Exile/A3XAI respawn queue.
