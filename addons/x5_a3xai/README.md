@@ -205,6 +205,16 @@ Configuration:
 
 No Exile persistence, loot, currency/respect, HandleDamage, or upstream Headless Client ownership logic is used.
 
+## Mission Manager
+
+Phase 1 of the standalone Dynamic Mission Framework is now implemented. The Mission Manager provides a server-side registry for mission HashMaps with registration, lookup, field updates, listing, and unregister operations. It does not spawn missions or create markers yet; those belong to the later Monitor, Location, Scheduler, and Builder phases.
+
+The manager stores the common mission state used by future mission types: ID, type, name, position, state, start time, last update, metadata, groups, objects, vehicles, markers, and units remaining.
+
+Configuration:
+- `missionSystemEnabled`
+- `missionMaxActive`
+
 ## Roadblocks
 
 Roadblocks are now implemented as a standalone dynamic subsystem. The scheduler selects a real road position near an active human player through the ported SHK_pos position utility, rejects configured safe zones and positions too close to players, then creates a small roadblock composition and a managed infantry group.
