@@ -26,26 +26,27 @@ if (_vehicleClasses isEqualTo []) exitWith {
 };
 
 private _roadRange = getNumber (_settings >> "convoyRoadSearchRange");
-private _roadPos = [
-    _center,
-    [0, getNumber (_settings >> "convoySpawnRadius")],
-    [0,360],
-    0,
-    [2, _roadRange],
-    []
-] call X5_fnc_shkPosGetPos;
+private _spawnRadius = getNumber (_settings >> "convoySpawnRadius");
 
-if (_roadPos isEqualTo []) exitWith {
-    diag_log format ["[X5 A3XAI] Convoy %1: no suitable starting road found.", _missionId];
+private _roads = _center nearRoads (_spawnRadius max _roadRange max 50);
+
+if (_roads isEqualTo []) exitWith {
+    diag_log format [
+        "[X5 A3XAI] Convoy %1: no suitable starting road found | center %2 | search %3",
+        _missionId,
+        _center,
+        (_spawnRadius max _roadRange max 50)
+    ];
     objNull
 };
 
-if !([_roadPos] call X5_fnc_isSpawnSafe) exitWith {objNull};
+private _startRoad = selectRandom _roads;
+private _roadPos = getPosATL _startRoad;
 
-private _roads = _roadPos nearRoads (_roadRange max 50);
-if (_roads isEqualTo []) exitWith {objNull};
-
-private _startRoad = _roads select 0;
+if !([_roadPos] call X5_fnc_isSpawnSafe) exitWith {
+    diag_log format ["[X5 A3XAI] Convoy %1: starting road is inside an unsafe area | position %2", _missionId, _roadPos];
+    objNull
+};
 private _route = [_startRoad];
 
 private _previous = objNull;
