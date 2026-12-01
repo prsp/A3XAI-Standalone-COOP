@@ -102,7 +102,7 @@ while {missionNamespace getVariable ["X5AI_MissionSchedulerRunning", true]} do {
                             _metadata
                         ] call X5_fnc_missionRegister;
 
-                        if !(isNil "_mission") then {
+                        if !(_mission isEqualType objNull) then {
                             _mission set ["state", "BUILDING"];
                             _mission set ["lastUpdate", diag_tickTime];
 
