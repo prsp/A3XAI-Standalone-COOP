@@ -77,6 +77,9 @@ switch (_type) do {
             _group setVariable ["X5AI_MissionId", _id, true];
             _group setVariable ["X5AI_NoRespawn", true, false];
 
+            private _actualPosition = _group getVariable ["X5AI_RoadblockPosition", _position];
+            _mission set ["position", _actualPosition];
+
             _buildSuccess = true;
         };
     };
@@ -104,6 +107,11 @@ if (!_buildSuccess) exitWith {
 private _metadata = _mission getOrDefault ["metadata", createHashMap];
 if !(_metadata isEqualType createHashMap) then {
     _metadata = createHashMap;
+};
+
+private _missionTimeout = getNumber (configFile >> "X5_A3XAI_Settings" >> "roadblockMissionTimeout");
+if (_missionTimeout > 0) then {
+    _metadata set ["timeout", _missionTimeout];
 };
 
 _metadata set ["completionType", "kill"];
