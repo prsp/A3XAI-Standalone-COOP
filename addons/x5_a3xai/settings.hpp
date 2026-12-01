@@ -105,6 +105,7 @@ class X5_A3XAI_Settings
 
     // DMS-style dynamic mission system.
     dmsEnabled = 1;
+    dmsDebug = 1;
     dmsMaxActiveMissions = 3;
     dmsFirstMissionDelayMin = 180;
     dmsFirstMissionDelayMax = 420;
