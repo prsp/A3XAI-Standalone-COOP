@@ -70,7 +70,8 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
         }
         else
         {
-            deleteGroup _group;
+            // Empty managed groups are handled by X5_fnc_queueRespawn.
+            // Do not delete them here or the respawn record can be lost.
         };
     } forEach (allGroups select {_x getVariable ["X5AI_ManagedGroup", false]});
 
@@ -81,7 +82,7 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
             private _activeGroups = allGroups select {
                 _x getVariable ["X5AI_ManagedGroup", false] &&
                 {_x getVariable ["X5AI_SpawnOwner", objNull] isEqualTo _player} &&
-                {(count units _x) > 0}
+                {(count units _x) > 0 || {_x getVariable ["X5AI_RespawnQueued", false]}}
             };
 
             if ((count _activeGroups) < _maxGroupsPerPlayer) then
@@ -118,6 +119,7 @@ while {missionNamespace getVariable ["X5AI_DynamicInfantryRunning", true]} do
                         _group setVariable ["X5AI_ManagedGroup", true, true];
                         _group setVariable ["X5AI_SpawnOwner", _player, true];
                         _group setVariable ["X5AI_SpawnTime", diag_tickTime, false];
+                        _group setVariable ["X5AI_LastSpawnPosition", _spawnPosition, false];
 
                         if (getNumber (_settings >> "debug") > 0) then
                         {
