@@ -54,25 +54,6 @@ class CfgFunctions
             class shkPos {};
             class shkPosGetPos {};
             class shkPosGetPosCore {};
-            class missionManagerInit {};
-            class missionRegister {};
-            class missionGet {};
-            class missionUpdate {};
-            class missionUnregister {};
-            class missionList {};
-            class missionMonitor {};
-            class missionMarkerCreate {};
-            class missionMarkerUpdate {};
-            class missionMarkerRemove {};
-            class missionLocationIsClear {};
-            class missionLocationFind {};
-            class missionScheduler {};
-            class missionBuilder {};
-            class spawnMilitaryCamp {};
-            class spawnConvoy {};
-            class spawnRoadblock {};
-            class cleanupRoadblock {};
-            class roadblockScheduler {};
 
         };
     };
