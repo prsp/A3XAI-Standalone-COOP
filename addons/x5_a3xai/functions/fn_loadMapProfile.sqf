@@ -137,6 +137,45 @@ _airClasses = [
     "Map profile air"
 ] call X5_fnc_validateClassList;
 
+// Infantry must be armed. Exclude civilian/support/unarmed CAManBase classes
+// discovered inside a faction. A firearm/launcher is identified from CfgWeapons
+// type 1 (primary), 2 (handgun), or 4 (launcher).
+private _filterArmedInfantry =
+{
+    params ["_classes"];
+
+    _classes select {
+        private _cfg = configFile >> "CfgVehicles" >> _x;
+        private _weapons = getArray (_cfg >> "weapons");
+        if (_weapons isEqualTo []) then
+        {
+            _weapons = getArray (_cfg >> "respawnWeapons");
+        };
+
+        private _hasFirearm = false;
+        {
+            private _weaponCfg = configFile >> "CfgWeapons" >> _x;
+            if (isClass _weaponCfg) then
+            {
+                private _type = getNumber (_weaponCfg >> "type");
+                if (_type in [1, 2, 4]) exitWith {_hasFirearm = true;};
+            };
+        } forEach _weapons;
+
+        if (!_hasFirearm) then
+        {
+            diag_log format [
+                "[X5 A3XAI] Infantry class rejected | class=%1 | reason=no firearm/launcher",
+                _x
+            ];
+        };
+
+        _hasFirearm
+    }
+};
+
+_infantryClasses = [_infantryClasses] call _filterArmedInfantry;
+
 // Preserve the legacy explicit class arrays as a validated safety fallback
 // if a profile faction is unavailable because its addon is not loaded.
 if (_infantryClasses isEqualTo []) then
@@ -148,6 +187,7 @@ if (_infantryClasses isEqualTo []) then
         _enemySide,
         "Legacy infantry fallback"
     ] call X5_fnc_validateClassList;
+    _infantryClasses = [_infantryClasses] call _filterArmedInfantry;
 };
 
 if (_vehicleClasses isEqualTo []) then
