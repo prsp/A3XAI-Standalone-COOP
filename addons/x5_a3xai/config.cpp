@@ -1,0 +1,36 @@
+#include "settings.hpp"
+
+class CfgPatches
+{
+    class X5_A3XAI_Standalone
+    {
+        name = "X5 A3XAI Standalone COOP";
+        author = "X5XFiRE";
+        url = "https://github.com/prsp/A3XAI-Standalone-COOP";
+        requiredVersion = 2.10;
+        requiredAddons[] = {"A3_Data_F"};
+        units[] = {};
+        weapons[] = {};
+        version = "0.1.0";
+    };
+};
+
+class CfgFunctions
+{
+    class X5
+    {
+        tag = "X5";
+        class A3XAI
+        {
+            file = "\x5_a3xai\functions";
+            class postInit
+            {
+                postInit = 1;
+            };
+            class isSpawnSafe {};
+            class applyLoadout {};
+            class spawnInfantryGroup {};
+            class cleanupGroup {};
+        };
+    };
+};

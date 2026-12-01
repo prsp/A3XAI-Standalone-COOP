@@ -1,0 +1,26 @@
+/*
+  Server-only postInit. No Exile bootstrap or mission signal is required.
+*/
+if (!isServer) exitWith {};
+if (missionNamespace getVariable ["X5_A3XAI_initialized", false]) exitWith {};
+missionNamespace setVariable ["X5_A3XAI_initialized", true];
+
+private _settings = configFile >> "X5_A3XAI_Settings";
+if !(isClass _settings) exitWith
+{
+    diag_log "[X5 A3XAI] ERROR: X5_A3XAI_Settings config class not found.";
+};
+
+missionNamespace setVariable ["X5AI_safeZoneMarkers", getArray (_settings >> "safeZoneMarkers")];
+missionNamespace setVariable ["X5AI_safeZoneBuffer", getNumber (_settings >> "safeZoneBuffer")];
+missionNamespace setVariable ["X5AI_enemyInfantryClasses", getArray (_settings >> "enemyInfantryClasses")];
+missionNamespace setVariable ["X5AI_enemyVehicleClasses", getArray (_settings >> "enemyVehicleClasses")];
+missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "enemyAirClasses")];
+
+diag_log format [
+    "[X5 A3XAI] Standalone bootstrap v0.1.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3",
+    missionNamespace getVariable ["X5AI_safeZoneMarkers", []],
+    count (missionNamespace getVariable ["X5AI_enemyInfantryClasses", []]),
+    count (missionNamespace getVariable ["X5AI_enemyVehicleClasses", []])
+];
+true

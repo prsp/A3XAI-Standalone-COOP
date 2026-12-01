@@ -1,0 +1,60 @@
+/*
+  Server helper:
+  [side, classnames, position, spawnRadius] call X5_fnc_spawnInfantryGroup;
+  Returns grpNull if rejected. Does not add HandleDamage.
+*/
+params [
+    ["_side", east, [east]],
+    ["_classNames", [], [[]]],
+    ["_position", [0,0,0], [[]], [2,3]],
+    ["_radius", 100, [0]]
+];
+
+if (!isServer) exitWith {grpNull};
+if (_classNames isEqualTo []) exitWith {grpNull};
+if !([_position] call X5_fnc_isSpawnSafe) exitWith
+{
+    diag_log format ["[X5 A3XAI] Spawn rejected inside safe marker at %1.", _position];
+    grpNull
+};
+
+private _valid = _classNames select {
+    _x isEqualType "" &&
+    {_x != ""} &&
+    {isClass (configFile >> "CfgVehicles" >> _x)} &&
+    {(getNumber (configFile >> "CfgVehicles" >> _x >> "scope")) >= 1}
+};
+
+if (_valid isEqualTo []) exitWith
+{
+    diag_log format ["[X5 A3XAI] No valid unit classnames in request: %1", _classNames];
+    grpNull
+};
+
+private _group = createGroup [_side, true];
+
+{
+    private _candidate = if (_radius > 0) then {_position getPos [random _radius, random 360]} else {_position};
+    private _empty = _candidate findEmptyPosition [0, 8, _x];
+    private _spawnPos = if (_empty isEqualTo []) then {_candidate} else {_empty};
+
+    if ([_spawnPos] call X5_fnc_isSpawnSafe) then
+    {
+        private _unit = _group createUnit [_x, _spawnPos, [], 0, "FORM"];
+        if (!isNull _unit) then
+        {
+            [_unit] call X5_fnc_applyLoadout;
+            _unit enableFatigue false;
+            _unit setVariable ["X5AI_Managed", true, true];
+
+            // Additive Killed EH only. Never replace the mission revive/damage handlers.
+            _unit addEventHandler ["Killed", {
+                params ["_dead"];
+                _dead setVariable ["X5AI_DeathProcessed", true, true];
+            }];
+        };
+    };
+} forEach _valid;
+
+if ((count units _group) isEqualTo 0) exitWith {deleteGroup _group; grpNull};
+_group

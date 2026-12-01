@@ -1,0 +1,61 @@
+/*
+  X5 A3XAI Standalone COOP settings.
+  Rebuild the PBO after editing. Classnames require the relevant mods on server.
+*/
+class X5_A3XAI_Settings
+{
+    enabled = 1;
+    debug = 1;
+
+    safeZoneMarkers[] = {"respawn_west", "respawn_east", "FOB_Main_Safezone"};
+    safeZoneBuffer = 100;
+
+    dynamicSpawnsEnabled = 1;
+    infantrySpawnRadiusMin = 350;
+    infantrySpawnRadiusMax = 900;
+    vehicleSpawnRadiusMin = 700;
+    vehicleSpawnRadiusMax = 1600;
+    airSpawnRadiusMin = 1200;
+    airSpawnRadiusMax = 2500;
+    maxInfantryGroupsPerPlayer = 3;
+    maxVehicleGroupsPerPlayer = 1;
+    maxAirGroupsPerPlayer = 1;
+    spawnCheckInterval = 45;
+    despawnDistance = 1800;
+    minPlayersForSpawn = 1;
+
+    enemySide = "EAST";
+
+    // Vanilla CSAT examples; replace/extend with CUP and/or RHS faction classes.
+    enemyInfantryClasses[] =
+    {
+        "O_Soldier_F",
+        "O_Soldier_AR_F",
+        "O_Soldier_GL_F",
+        "O_Soldier_LAT_F",
+        "O_medic_F"
+    };
+
+    enemyVehicleClasses[] =
+    {
+        "O_MRAP_02_hmg_F",
+        "O_MRAP_02_gmg_F",
+        "O_APC_Wheeled_02_rcws_v2_F"
+    };
+
+    enemyAirClasses[] =
+    {
+        "O_Heli_Light_02_dynamicLoadout_F",
+        "O_Heli_Attack_02_dynamicLoadout_F"
+    };
+
+    // Preserve the equipment authored in each unit's CfgVehicles config.
+    useUnitConfigLoadout = 1;
+
+    enableAIHealing = 0;
+    enableAIUnconscious = 0;
+    generateDeathLoot = 0;
+    generateLootCrates = 0;
+    awardCurrency = 0;
+    awardRespect = 0;
+};
