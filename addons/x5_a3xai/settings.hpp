@@ -107,8 +107,8 @@ class X5_A3XAI_Settings
     dmsEnabled = 1;
     dmsDebug = 1;
     dmsMaxActiveMissions = 3;
-    dmsFirstMissionDelayMin = 180;
-    dmsFirstMissionDelayMax = 420;
+    dmsFirstMissionDelayMin = 10;
+    dmsFirstMissionDelayMax = 10;
     dmsTimeBetweenMissionsMin = 600;
     dmsTimeBetweenMissionsMax = 900;
     dmsMissionTimeoutMin = 900;
