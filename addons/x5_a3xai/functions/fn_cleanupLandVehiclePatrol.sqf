@@ -5,6 +5,7 @@
 params [["_group", grpNull, [grpNull]]];
 
 if (!isServer) exitWith {};
+_group setVariable ["X5AI_NoRespawn", true, false];
 
 private _vehicle = _group getVariable ["X5AI_PatrolVehicle", objNull];
 
