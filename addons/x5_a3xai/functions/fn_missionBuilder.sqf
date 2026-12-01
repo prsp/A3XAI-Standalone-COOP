@@ -166,7 +166,12 @@ _mission set ["groups", _groups];
 _mission set ["objects", _objects];
 _mission set ["vehicles", _vehicles];
 _mission set ["metadata", _metadata];
-_mission set ["unitsRemaining", ({count (units _x)} count _groups)];
+private _unitsRemaining = 0;
+{
+    _unitsRemaining = _unitsRemaining + (count (units _x));
+} forEach _groups;
+
+_mission set ["unitsRemaining", _unitsRemaining];
 _mission set ["state", "ACTIVE"];
 _mission set ["lastUpdate", diag_tickTime];
 
