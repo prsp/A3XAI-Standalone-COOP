@@ -11,7 +11,7 @@ class CfgPatches
         requiredAddons[] = {"A3_Data_F"};
         units[] = {};
         weapons[] = {};
-        version = "0.1.0";
+        version = "0.2.0";
     };
 };
 
