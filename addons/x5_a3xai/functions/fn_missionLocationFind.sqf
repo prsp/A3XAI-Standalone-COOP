@@ -1,7 +1,6 @@
 /*
   X5 Mission Location System.
-  Selects a valid mission position while preventing overlap with
-  active missions and nearby players.
+  DMS-style map-wide position finder.
 
   In:
     [
@@ -44,46 +43,28 @@ if (_origin isEqualType objNull) then {
 if !(_origin isEqualType []) exitWith {[]};
 if (count _origin < 2) exitWith {[]};
 
+private _settings = configFile >> "X5_A3XAI_Settings";
+
 if (_minDistance < 0) then {
-    _minDistance = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationMinDistance"
-    );
+    _minDistance = getNumber (_settings >> "missionLocationMinDistance");
 };
-
 if (_maxDistance < 0) then {
-    _maxDistance = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationMaxDistance"
-    );
+    _maxDistance = getNumber (_settings >> "missionLocationMaxDistance");
 };
-
 if (_missionExclusionRadius < 0) then {
-    _missionExclusionRadius = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationExclusionRadius"
-    );
+    _missionExclusionRadius = getNumber (_settings >> "missionLocationExclusionRadius");
 };
-
 if (_attempts < 0) then {
-    _attempts = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationSearchAttempts"
-    );
+    _attempts = getNumber (_settings >> "missionLocationSearchAttempts");
 };
-
 if (_roadMode < 0) then {
-    _roadMode = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationRoadMode"
-    );
+    _roadMode = getNumber (_settings >> "missionLocationRoadMode");
 };
-
 if (_roadSearchRange < 0) then {
-    _roadSearchRange = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationRoadSearchRange"
-    );
+    _roadSearchRange = getNumber (_settings >> "missionLocationRoadSearchRange");
 };
-
 if (_emptyRange < 0) then {
-    _emptyRange = getNumber (
-        configFile >> "X5_A3XAI_Settings" >> "missionLocationEmptySpaceRange"
-    );
+    _emptyRange = getNumber (_settings >> "missionLocationEmptySpaceRange");
 };
 
 if (_maxDistance < _minDistance) then {
@@ -92,7 +73,7 @@ if (_maxDistance < _minDistance) then {
     _maxDistance = _swap;
 };
 
-_attempts = floor _attempts max 1;
+_attempts = (floor _attempts) max 1;
 
 private _worldSize = worldSize;
 private _edgeBuffer = 100;
@@ -100,41 +81,84 @@ private _result = [];
 
 for "_i" from 1 to _attempts do {
     if (_result isEqualTo []) then {
-        private _candidate = [];
-        private _candidateResult = [
-            _origin,
-            [_minDistance, _maxDistance],
-            [0,360],
-            0,
-            [_roadMode, _roadSearchRange],
-            _emptyRange
-        ] call X5_fnc_shkPosGetPos;
 
-        if !(isNil "_candidateResult") then {
-            _candidate = _candidateResult;
-        };
+        /*
+          DMS-style search:
+          choose a random point in the usable world area, then use
+          isFlatEmpty to obtain a nearby flat/clear position.
+        */
+        private _candidate = [
+            _edgeBuffer + random ((_worldSize - (_edgeBuffer * 2)) max 1),
+            _edgeBuffer + random ((_worldSize - (_edgeBuffer * 2)) max 1),
+            0
+        ];
 
-        if !(_candidate isEqualTo []) then {
-            private _x = _candidate select 0;
-            private _y = _candidate select 1;
+        /*
+          Keep the mission within the configured distance envelope
+          from the selected player/origin.
+        */
+        private _distance = _candidate distance2D _origin;
+        if (
+            (_distance >= _minDistance) &&
+            (_distance <= _maxDistance) &&
+            {!surfaceIsWater _candidate}
+        ) then {
 
-            /*
-              Reject candidates outside the usable map boundary.
-            */
-            if (
-                (_x >= _edgeBuffer) &&
-                (_y >= _edgeBuffer) &&
-                (_x <= (_worldSize - _edgeBuffer)) &&
-                (_y <= (_worldSize - _edgeBuffer))
-            ) then {
-                if (
-                    [_candidate, _missionExclusionRadius] call X5_fnc_missionLocationIsClear
-                ) then {
-                    _result = _candidate;
+            private _flat = _candidate isFlatEmpty [
+                5,
+                -1,
+                -1,
+                1,
+                -1,
+                false,
+                objNull
+            ];
+
+            if (_flat isNotEqualTo []) then {
+                _candidate = _flat;
+
+                /*
+                  Road mode is an optional constraint. Mission types that
+                  need a road (Roadblock/Convoy) can still perform their own
+                  road selection after this generic location search.
+                */
+                private _roadValid = true;
+
+                if (_roadMode > 0) then {
+                    private _roads = _candidate nearRoads _roadSearchRange;
+
+                    if (_roadMode == 2) then {
+                        _roadValid = _roads isNotEqualTo [];
+                    } else {
+                        if (_roads isNotEqualTo []) then {
+                            _candidate = getPos (_roads select 0);
+                        };
+                    };
+                };
+
+                if (_roadValid) then {
+                    if (
+                        [_candidate, _missionExclusionRadius, -1] call X5_fnc_missionLocationIsClear
+                    ) then {
+                        _result = _candidate;
+                    };
                 };
             };
         };
     };
+};
+
+if (
+    _result isEqualTo [] &&
+    {getNumber (_settings >> "debug") > 1}
+) then {
+    diag_log format [
+        "[X5 A3XAI] Mission Location: no valid position after %1 attempts | origin %2 | min %3 | max %4",
+        _attempts,
+        _origin,
+        _minDistance,
+        _maxDistance
+    ];
 };
 
 _result
