@@ -54,6 +54,9 @@ class CfgFunctions
             class shkPos {};
             class shkPosGetPos {};
             class shkPosGetPosCore {};
+            class spawnRoadblock {};
+            class cleanupRoadblock {};
+            class roadblockScheduler {};
 
         };
     };
