@@ -205,6 +205,71 @@ Configuration:
 
 No Exile persistence, loot, currency/respect, HandleDamage, or upstream Headless Client ownership logic is used.
 
+## Mission Scheduler
+
+The Mission Scheduler is the server-side producer for the Dynamic Mission Framework.
+
+Responsibilities:
+- enforce `missionMaxActive`
+- choose a random configured mission type
+- choose a valid mission location through the Mission Location System
+- register the mission in `BUILDING` state
+- hand the registered mission to the Mission Builder
+
+Configuration:
+- `missionSchedulerCheckInterval`
+- `missionSpawnChance`
+- `missionTypes[]`
+- `missionMaxActive`
+
+A mission in `BUILDING` counts toward the active mission limit. This prevents multiple scheduler passes from selecting overlapping locations while a composition is still being assembled.
+
+The scheduler does not directly create mission AI or objects.
+
+## Mission Builder
+
+The Mission Builder is the composition layer between the scheduler and the Mission Monitor.
+
+Current flow:
+
+```
+Scheduler
+    |
+    v
+BUILDING
+    |
+    v
+Mission Builder
+    |
+    +-- AI groups
+    +-- mission objects
+    +-- mission vehicles
+    +-- completion metadata
+    |
+    v
+ACTIVE
+    |
+    v
+Mission Monitor
+```
+
+Current supported mission type:
+- `Roadblock`
+
+For Roadblock missions, the builder reuses the standalone roadblock composition path. The resulting managed infantry group and barrier objects are attached to the Mission Manager registry. The mission group is marked `X5AI_MissionId` and `X5AI_NoRespawn` so the generic infantry respawn queue does not take ownership of mission AI.
+
+The builder sets:
+- `groups[]`
+- `objects[]`
+- `vehicles[]`
+- `metadata.completionType`
+- `metadata.completionReady`
+- `state = "ACTIVE"`
+
+If composition creation fails, the incomplete mission is unregistered instead of being left in `BUILDING`.
+
+Mission cleanup remains a later lifecycle phase; the builder does not delete completed mission content yet.
+
 ## Mission Manager
 
 Phase 1 of the standalone Dynamic Mission Framework is now implemented. The Mission Manager provides a server-side registry for mission HashMaps with registration, lookup, field updates, listing, and unregister operations. It does not spawn missions or create markers yet; those belong to the later Monitor, Location, Scheduler, and Builder phases.
