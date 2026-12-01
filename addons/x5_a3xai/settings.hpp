@@ -19,6 +19,9 @@ class X5_A3XAI_Settings
     airSpawnRadiusMax = 2500;
     maxInfantryGroupsPerPlayer = 3;
     maxVehicleGroupsPerPlayer = 1;
+    vehiclePatrolsEnabled = 1;
+    vehiclePatrolCheckInterval = 45;
+    vehiclePatrolRadius = 800;
     maxAirGroupsPerPlayer = 1;
     spawnCheckInterval = 45;
     despawnDistance = 1800;
