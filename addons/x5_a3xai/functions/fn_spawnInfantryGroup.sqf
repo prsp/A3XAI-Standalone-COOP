@@ -34,7 +34,10 @@ if (_valid isEqualTo []) exitWith
     grpNull
 };
 
-private _group = createGroup [_side, true];
+private _group = createGroup [_side, false];
+_group deleteGroupWhenEmpty false;
+_group setVariable ["X5AI_ManagedGroup", true, true];
+_group setVariable ["X5AI_InfantryClasses", _valid, false];
 
 private _classesToSpawn = if (_count > 0) then
 {
@@ -74,4 +77,9 @@ else
 } forEach _classesToSpawn;
 
 if ((count units _group) isEqualTo 0) exitWith {deleteGroup _group; grpNull};
+_group setVariable ["X5AI_UnitCount", count units _group, false];
+_group addEventHandler ["Empty", {
+    params ["_emptyGroup"];
+    [_emptyGroup] call X5_fnc_queueRespawn;
+}];
 _group
