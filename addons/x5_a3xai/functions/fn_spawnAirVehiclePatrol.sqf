@@ -84,13 +84,13 @@ for "_i" from 0 to (_wpCount - 1) do
     _wp setWaypointBehaviour "AWARE";
     _wp setWaypointCombatMode "YELLOW";
     _wp setWaypointSpeed "FULL";
-    _wp setWaypointCompletionRadius if (_vehicleClass isKindOf "Plane") then {250} else {150};
+    _wp setWaypointCompletionRadius (if (_vehicleClass isKindOf "Plane") then {250} else {150});
     _wp setWaypointTimeout [2,5,10];
 };
 
 private _cycle = _group addWaypoint [_spawnPosition, 0];
 _cycle setWaypointType "CYCLE";
-_cycle setWaypointCompletionRadius if (_vehicleClass isKindOf "Plane") then {250} else {150};
+_cycle setWaypointCompletionRadius (if (_vehicleClass isKindOf "Plane") then {250} else {150});
 
 _group setCurrentWaypoint [_group, 0];
 
