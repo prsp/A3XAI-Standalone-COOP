@@ -69,6 +69,7 @@ while {true} do {
                 _mission set ["unitsRemaining", _unitsRemaining];
 
                 private _completionType = _metadata getOrDefault ["completionType", "kill"];
+                private _completionReady = _metadata getOrDefault ["completionReady", false];
                 private _completed = false;
                 private _timeout = _metadata getOrDefault ["timeout", 0];
                 private _elapsed = diag_tickTime - (_mission getOrDefault ["startTime", diag_tickTime]);
@@ -78,7 +79,7 @@ while {true} do {
                 */
                 switch (_completionType) do {
                     case "kill": {
-                        _completed = (_unitsRemaining <= 0);
+                        _completed = _completionReady && {_unitsRemaining <= 0};
                     };
 
                     case "playerNear": {
