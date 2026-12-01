@@ -5,7 +5,8 @@
 */
 params [
     ["_center", [0,0,0], [[]], [2,3]],
-    ["_id", "", [""]]
+    ["_id", "", [""]],
+    ["_missionId", "", [""]]
 ];
 
 if (!isServer) exitWith {grpNull};
@@ -112,6 +113,9 @@ if (isNull _group) exitWith {
 _group setVariable ["X5AI_NoRespawn", true, false];
 _group setVariable ["X5AI_Roadblock", true, true];
 _group setVariable ["X5AI_RoadblockId", _id, true];
+if (_missionId isNotEqualTo "") then {
+    _group setVariable ["X5AI_MissionId", _missionId, true];
+};
 _group setVariable ["X5AI_RoadblockPosition", _roadPos, false];
 _group setVariable ["X5AI_RoadblockObjects", _objects, false];
 _group setVariable ["X5AI_RoadblockRoadDir", _roadDir, false];
