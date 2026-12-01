@@ -19,6 +19,7 @@ missionNamespace setVariable ["X5AI_enemyAirClasses", getArray (_settings >> "en
 
 [] spawn X5_fnc_dynamicInfantryScheduler;
 [] spawn X5_fnc_staticPatrolScheduler;
+[] spawn X5_fnc_landVehiclePatrolScheduler;
 
 diag_log format [
     "[X5 A3XAI] Standalone bootstrap v0.2.0 | Safe markers: %1 | Infantry: %2 | Vehicles: %3",
