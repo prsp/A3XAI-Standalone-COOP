@@ -1,0 +1,106 @@
+/*
+  X5 DMS-style dynamic mission scheduler.
+
+  Timing model follows DMS:
+  - random first spawn delay
+  - random delay between mission spawns
+  - hard active-mission cap
+  - no refill loop every few seconds while the cap is full
+*/
+if (!isServer) exitWith {};
+
+private _settings = configFile >> "X5_A3XAI_Settings";
+
+while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
+{
+    private _now = diag_tickTime;
+    private _missions = missionNamespace getVariable ["X5AI_DMS_Missions", []];
+
+    _missions = _missions select {
+        !isNull (_x getOrDefault ["_dummy", objNull])
+        || {_x isEqualType createHashMap}
+    };
+    missionNamespace setVariable ["X5AI_DMS_Missions", _missions];
+
+    private _maxActive = getNumber (_settings >> "dmsMaxActiveMissions");
+    private _activeCount = count _missions;
+
+    private _minPlayers = getNumber (_settings >> "dmsMinPlayerCount");
+    private _minFPS = getNumber (_settings >> "dmsMinServerFPS");
+    private _playerCount = count (allPlayers select {alive _x});
+
+    private _nextSpawn = missionNamespace getVariable ["X5AI_DMS_NextSpawnTime", _now + 999999];
+
+    if (
+        _activeCount < _maxActive
+        && {_now >= _nextSpawn}
+        && {diag_fps >= _minFPS}
+        && {_playerCount >= _minPlayers}
+    ) then
+    {
+        private _missionTypes = getArray (_settings >> "dmsMissionTypes");
+
+        if !(_missionTypes isEqualTo []) then
+        {
+            private _missionType = selectRandom _missionTypes;
+            private _missionId = format [
+                "DMS_%1_%2",
+                floor _now,
+                floor (random 100000)
+            ];
+
+            private _position = [] call X5_fnc_dmsFindSafePos;
+
+            if !(_position isEqualTo []) then
+            {
+                private _mission = [
+                    _missionId,
+                    _missionType,
+                    _position
+                ] call X5_fnc_dmsSpawnMission;
+
+                if (_mission isEqualType createHashMap) then
+                {
+                    [_mission] call X5_fnc_dmsRegisterMission;
+
+                    private _minDelay = getNumber (_settings >> "dmsTimeBetweenMissionsMin");
+                    private _maxDelay = getNumber (_settings >> "dmsTimeBetweenMissionsMax");
+
+                    missionNamespace setVariable [
+                        "X5AI_DMS_NextSpawnTime",
+                        diag_tickTime + (_minDelay + random ((_maxDelay - _minDelay) max 0))
+                    ];
+
+                    diag_log format [
+                        "[X5 A3XAI] DMS mission spawned | ID=%1 | Type=%2 | Pos=%3 | Active=%4/%5",
+                        _missionId,
+                        _missionType,
+                        _position,
+                        _activeCount + 1,
+                        _maxActive
+                    ];
+                }
+                else
+                {
+                    diag_log format [
+                        "[X5 A3XAI] DMS mission build failed | ID=%1 | Type=%2",
+                        _missionId,
+                        _missionType
+                    ];
+
+                    // Retry using a short backoff instead of hammering the location finder.
+                    missionNamespace setVariable ["X5AI_DMS_NextSpawnTime", diag_tickTime + 30];
+                };
+            }
+            else
+            {
+                diag_log "[X5 A3XAI] DMS safe-position search failed; retrying in 30 seconds.";
+                missionNamespace setVariable ["X5AI_DMS_NextSpawnTime", diag_tickTime + 30];
+            };
+        };
+    };
+
+    // If the cap is full, keep the scheduler quiet. The normal spawn delay
+    // remains intact, matching DMS's "do not continuously refill" behavior.
+    sleep 5;
+};
