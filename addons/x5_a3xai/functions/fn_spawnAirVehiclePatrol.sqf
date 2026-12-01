@@ -66,6 +66,7 @@ _group addEventHandler ["Empty", {
 _group setVariable ["X5AI_AirVehiclePatrol", true, true];
 _group setVariable ["X5AI_PatrolVehicle", _vehicle, true];
 _group setVariable ["X5AI_SpawnTime", diag_tickTime, false];
+_group setVariable ["X5AI_LastSpawnPosition", _spawnPosition, false];
 
 _group setBehaviour "AWARE";
 _group setCombatMode "YELLOW";
