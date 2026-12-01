@@ -210,7 +210,8 @@ while {missionNamespace getVariable ["X5AI_StaticPatrolRunning", true]} do
                             _enemySide,
                             _classNames,
                             _spawnPosition,
-                            20
+                            20,
+                            _totalAI
                         ] call X5_fnc_spawnInfantryGroup;
 
                         if (!isNull _group) then
@@ -220,32 +221,6 @@ while {missionNamespace getVariable ["X5AI_StaticPatrolRunning", true]} do
                             _group setVariable ["X5AI_StaticAreaName", _areaName, true];
                             _group setVariable ["X5AI_StaticAreaType", _areaType, true];
                             _group setVariable ["X5AI_StaticLastSpawn", diag_tickTime, false];
-
-                            // The generic spawn helper creates one unit per configured classname.
-                            // Resize the group to the requested area-specific count by adding more
-                            // units from the same config list.
-                            while {count units _group < _totalAI} do
-                            {
-                                private _class = selectRandom _classNames;
-                                private _unit = _group createUnit [
-                                    _class,
-                                    _spawnPosition,
-                                    [],
-                                    5,
-                                    "FORM"
-                                ];
-
-                                if (!isNull _unit) then
-                                {
-                                    [_unit] call X5_fnc_applyLoadout;
-                                    _unit enableFatigue false;
-                                    _unit setVariable ["X5AI_Managed", true, true];
-                                    _unit addEventHandler ["Killed", {
-                                        params ["_dead"];
-                                        _dead setVariable ["X5AI_DeathProcessed", true, true];
-                                    }];
-                                };
-                            };
 
                             [_group, _center, _patrolRadius] call X5_fnc_staticPatrolWaypoints;
 
