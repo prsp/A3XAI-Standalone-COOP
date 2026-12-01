@@ -51,12 +51,11 @@ while {missionNamespace getVariable ["X5AI_RoadblockRunning", true]} do
 
     // Cleanup roadblocks that no longer have a nearby human player.
     {
-        private _group = _x;
-        private _pos = _group getVariable ["X5AI_RoadblockPosition", [0,0,0]];
+        private _pos = _x getVariable ["X5AI_RoadblockPosition", [0,0,0]];
         private _near = _players findIf {_x distance2D _pos <= _despawnRange};
 
-        if (_near < 0 || {count units _group isEqualTo 0}) then {
-            [_group] call X5_fnc_cleanupRoadblock;
+        if (_near < 0 || {count units _x isEqualTo 0}) then {
+            [_x] call X5_fnc_cleanupRoadblock;
         };
     } forEach _groups;
 
