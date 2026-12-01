@@ -29,6 +29,7 @@ private _attemptMax = (getNumber (_settings >> "dmsFindSafePosAttempts")) max 1;
 private _worldSize = worldSize;
 private _missions = missionNamespace getVariable ["X5AI_DMS_Missions", []];
 private _foundPosition = [];
+private _attemptUsed = 0;
 
 private _isValid = {
     params ["_pos"];
@@ -99,6 +100,7 @@ private _isValid = {
 
 for "_attempt" from 1 to _attemptMax do
 {
+    _attemptUsed = _attempt;
     private _xMax = (_worldSize - _maxX) max (_minX + 1);
     private _yMax = (_worldSize - _maxY) max (_minY + 1);
 
@@ -128,7 +130,7 @@ if !(_foundPosition isEqualTo []) then
     diag_log format [
         "[X5 A3XAI] DMS safe position found | Map=%1 | Attempt=%2 | Position=%3",
         _mapName,
-        _attempt,
+        _attemptUsed,
         _foundPosition
     ];
 
