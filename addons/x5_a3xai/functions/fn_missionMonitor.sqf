@@ -87,11 +87,9 @@ while {true} do {
                         private _radius = _metadata getOrDefault ["completionRadius", 50];
                         private _completionPosition = _metadata getOrDefault ["completionPosition", _position];
 
-
-                            _completed = allPlayers findIf {
-                                alive _x && {_x distance2D _completionPosition <= _radius}
-                            } >= 0;
-                        };
+                        _completed = allPlayers findIf {
+                            alive _x && {_x distance2D _completionPosition <= _radius}
+                        } >= 0;
                     };
 
                     case "external": {
