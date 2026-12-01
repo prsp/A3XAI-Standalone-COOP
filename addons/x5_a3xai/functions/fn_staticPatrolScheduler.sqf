@@ -166,7 +166,7 @@ while {missionNamespace getVariable ["X5AI_StaticPatrolRunning", true]} do
             // Remove empty/dead group references and retain the latest spawn time.
             private _liveGroups = _groups select
             {
-                (count units _x) > 0
+                (count units _x) > 0 || {_x getVariable ["X5AI_RespawnQueued", false]}
             };
 
             if ((count _liveGroups) < _maxGroupsPerArea) then
