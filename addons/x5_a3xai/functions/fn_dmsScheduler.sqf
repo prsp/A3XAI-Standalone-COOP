@@ -113,9 +113,10 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                         ];
                     };
 
-                    private _position = [] call X5_fnc_dmsFindSafePos;
+                    private _safePosition = [];
+                    _safePosition = [] call X5_fnc_dmsFindSafePos;
 
-                    if (_position isEqualTo []) then
+                    if ((count _safePosition) isEqualTo 0) then
                     {
                         diag_log "[X5 A3XAI] DMS safe-position search failed; retrying in 30 seconds.";
                         missionNamespace setVariable [
@@ -128,7 +129,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                         private _mission = [
                             _missionId,
                             _missionType,
-                            _position
+                            _safePosition
                         ] call X5_fnc_dmsSpawnMission;
 
                         if (_mission isEqualType createHashMap) then
@@ -148,7 +149,7 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
                                 "[X5 A3XAI] DMS mission spawned | ID=%1 | Type=%2 | Pos=%3 | Active=%4/%5",
                                 _missionId,
                                 _missionType,
-                                _position,
+                                _safePosition,
                                 _activeCount + 1,
                                 _maxActive
                             ];
