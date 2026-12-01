@@ -34,6 +34,23 @@ while {missionNamespace getVariable ["X5AI_DMS_Running", false]} do
         private _aiCount = count _aliveUnits;
         private _previousAI = _mission getOrDefault ["previousAI", _aiCount];
 
+        // Diagnostic: when a mission appears to have a final survivor,
+        // report exactly which unit/group is still counted.
+        if (_aiCount <= 1 && {_aiCount > 0}) then
+        {
+            {
+                diag_log format [
+                    "[X5 A3XAI] DMS final-unit diagnostic | Mission=%1 | Unit=%2 | Type=%3 | Group=%4 | Pos=%5 | Vehicle=%6",
+                    _mission getOrDefault ["id", "UNKNOWN"],
+                    _x,
+                    typeOf _x,
+                    group _x,
+                    getPosATL _x,
+                    vehicle _x
+                ];
+            } forEach _aliveUnits;
+        };
+
         if (
             getNumber (_settings >> "dmsResetMissionTimeoutOnKill") > 0
             && {_aiCount < _previousAI}
