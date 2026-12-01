@@ -102,6 +102,7 @@ class X5_A3XAI_Settings
     // scheduler/monitor/builder are added in later phases.
     missionSystemEnabled = 1;
     missionMaxActive = 10;
+    missionMonitorCheckInterval = 5;
 
     roadblocksEnabled = 1;
     roadblockCheckInterval = 30;
